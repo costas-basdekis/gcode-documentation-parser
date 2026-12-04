@@ -1,6 +1,6 @@
 {
   "!": {
-    "date": "2026-11-01T19:26:19.100372",
+    "date": "2026-12-04T15:34:51.733228",
     "type": "meta"
   },
   "ABORT": [
@@ -6414,6 +6414,28 @@
       "url": "https://reprap.org/wiki/G-code#M25:_Pause_SD_print"
     }
   ],
+  "M25.1": [
+    {
+      "brief": "",
+      "codes": [
+        "M25.1"
+      ],
+      "id": "RepRap.M25.1[0]",
+      "parameters": [
+        {
+          "description": " (Optional) Stop and abort: once motion has stopped, discard the queued moves, abort the current job and abort all running macros",
+          "label": "S1",
+          "optional": true,
+          "tag": "S",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "RepRap",
+      "title": "M25.1: Feed hold",
+      "url": "https://reprap.org/wiki/G-code#M25.1:_Feed_hold"
+    }
+  ],
   "M250": [
     {
       "brief": "",
@@ -9493,7 +9515,7 @@
           "values": []
         },
         {
-          "description": " (optional, RepRapFirmware 3.7 and later only, only together with S) 1 = enable TLS support, 0 = no TLS (default), -1 = delete the stored TLS certificate and key, then start without TLS. On Ethernet the certificate and key are loaded from /sys/server.crt and /sys/server.key on the SD card. On WiFi they are imported into the flash of an ESP32-based WiFi module running WiFi firmware 2.4.0 or later. The setting is not remembered, so any M552 S1 without T1 starts the interface without TLS. M552 T1 only enables TLS support, use M586 ... T1 to enable the secure protocols.",
+          "description": " (optional, RepRapFirmware 3.7 and later only, only together with S) 1 = enable TLS support, 0 = no TLS (default), -1 = delete the stored TLS certificate and key, then start without TLS. On Ethernet the certificate and key are loaded from /sys/server.crt and /sys/server.key on the SD card. On WiFi they are imported into the flash of an ESP32-based WiFi module running WiFi firmware 2.4.0 or later. The setting is not remembered, so any M552 S1 without T1 starts the interface without TLS. M552 T1 only enables TLS support, use M586 ... T1 to enable the secure protocols. If a WiFi interface was started without T1 while a secure protocol was already enabled with M586 ... T1, send M552 S0 before M552 T1 S1. Otherwise the secure protocols stay unreachable although M586 reports them as enabled.",
           "label": "Tn",
           "optional": true,
           "tag": "T",
@@ -10008,7 +10030,29 @@
         "M559"
       ],
       "id": "RepRap.M559[0]",
-      "parameters": [],
+      "parameters": [
+        {
+          "description": " File name to upload to. A name without a path is stored in the /sys folder. Quotation marks are mandatory in RepRapFirmware 3.2 and later",
+          "label": "P\"filename\"",
+          "optional": true,
+          "tag": "P",
+          "values": []
+        },
+        {
+          "description": " File size in bytes (optional). If it is not present or zero, the transfer is terminated by a special string, see below",
+          "label": "Snnn",
+          "optional": true,
+          "tag": "S",
+          "values": []
+        },
+        {
+          "description": " CRC-32 of the file (optional), as a decimal number or as a hex number in curly brackets, e.g. C{0x9abcdef0}. This is the checksum that M38 reports. If it is not present or zero, the file is not checked",
+          "label": "Cnnn",
+          "optional": true,
+          "tag": "C",
+          "values": []
+        }
+      ],
       "related": [],
       "source": "RepRap",
       "title": "M559: Upload configuration file",
@@ -10022,7 +10066,29 @@
         "M560"
       ],
       "id": "RepRap.M560[0]",
-      "parameters": [],
+      "parameters": [
+        {
+          "description": " File name to upload to. A name without a path is stored in the /www folder",
+          "label": "P\"filename\"",
+          "optional": true,
+          "tag": "P",
+          "values": []
+        },
+        {
+          "description": " File size in bytes (optional). If it is not present or zero, the transfer is terminated by a special string, see below",
+          "label": "Snnn",
+          "optional": true,
+          "tag": "S",
+          "values": []
+        },
+        {
+          "description": " CRC-32 of the file (optional), as a decimal number or as a hex number in curly brackets, see M559",
+          "label": "Cnnn",
+          "optional": true,
+          "tag": "C",
+          "values": []
+        }
+      ],
       "related": [],
       "source": "RepRap",
       "title": "M560: Upload web page file",
@@ -10765,24 +10831,38 @@
       "id": "RepRap.M571[0]",
       "parameters": [
         {
-          "description": " Output value",
+          "description": " Output value. In RepRapFirmware 3.7.1 and later an optional second value Snnn:nnn sets the output value of the retraction port; a single value is used for both ports",
           "label": "Snnn",
           "optional": true,
           "tag": "S",
           "values": []
         },
         {
-          "description": " Output PWM frequency (RepRapFirmware 1.17 and later)",
-          "label": "Fnnn",
-          "optional": true,
-          "tag": "F",
-          "values": []
-        },
-        {
-          "description": " Logical pin number (RepRapFirmware 1.17 and later), defaults to the FAN0 output until M571 with a P parameter has been seen",
+          "description": " GpOut port number to use (RepRapFirmware 3.6.0 and later). The port must have been created with M950 and must be on the main board. In RepRapFirmware 3.7.1 and later an optional second port number Pnnn:nnn is turned on while any extruder retracts; -1 means no port",
           "label": "Pnnn",
           "optional": true,
           "tag": "P",
+          "values": []
+        },
+        {
+          "description": " Name of the pin to use (RepRapFirmware 3.0 to 3.5.x)",
+          "label": "P\"pin-name\"",
+          "optional": true,
+          "tag": "P",
+          "values": []
+        },
+        {
+          "description": " Output PWM frequency (RepRapFirmware 3.2 to 3.5.x)",
+          "label": "Qnnn",
+          "optional": true,
+          "tag": "Q",
+          "values": []
+        },
+        {
+          "description": " Output PWM frequency (RepRapFirmware 1.17 to 3.4.x)",
+          "label": "Fnnn",
+          "optional": true,
+          "tag": "F",
           "values": []
         }
       ],
@@ -11101,47 +11181,54 @@
         "M581"
       ],
       "id": "RepRap.M581[0]",
+      "parameters": [],
+      "related": [],
+      "source": "RepRap",
+      "title": "M581: Configure external trigger",
+      "url": "https://reprap.org/wiki/G-code#M581:_Configure_external_trigger"
+    }
+  ],
+  "M581.1": [
+    {
+      "brief": "",
+      "codes": [
+        "M581.1"
+      ],
+      "id": "RepRap.M581.1[0]",
       "parameters": [
         {
-          "description": " Logical trigger number to associate the endstop input(s) with, from zero up to a firmware-specific maximum (e.g. 9 for RepRapFirmware)",
+          "description": " (required) Logical trigger number, from zero up to a firmware-specific maximum",
           "label": "Tnn",
           "optional": true,
           "tag": "T",
           "values": []
         },
         {
-          "description": " Selects endstop input(s) to monitor",
-          "label": "X, Y, Z, E",
-          "optional": true,
-          "tag": "X",
-          "values": []
-        },
-        {
-          "description": " Reserved, may be used in future to allow general I/O pins to cause triggers",
-          "label": "P",
+          "description": " The object model expression to use, or P-1 to delete the trigger",
+          "label": "P\"expression\"",
           "optional": true,
           "tag": "P",
           "values": []
         },
         {
-          "description": " Whether trigger occurs on a rising edge of that input (S1, default), falling edge (S0), or ignores that input (S-1). By default, all triggers ignore all inputs.",
-          "label": "S",
+          "description": " Enable condition: trigger at any time (R0, default), only when printing a file from SD card (R1), or only when not printing a file from SD card (R2). R-1 temporarily disables the trigger.",
+          "label": "R",
           "optional": true,
-          "tag": "S",
+          "tag": "R",
           "values": []
         },
         {
-          "description": " Condition: whether to trigger at any time (C0, default) or only when printing a file from SD card (C1)",
-          "label": "C",
+          "description": " Action when the trigger fires, see M581 (RepRapFirmware 3.7.1 and later only)",
+          "label": "Kn",
           "optional": true,
-          "tag": "C",
+          "tag": "K",
           "values": []
         }
       ],
       "related": [],
       "source": "RepRap",
-      "title": "M581: Configure external trigger",
-      "url": "https://reprap.org/wiki/G-code#M581:_Configure_external_trigger"
+      "title": "M581.1: Configure external trigger on expression",
+      "url": "https://reprap.org/wiki/G-code#M581.1:_Configure_external_trigger_on_expression"
     }
   ],
   "M582": [
@@ -14673,7 +14760,7 @@
   ],
   "M953": [
     {
-      "brief": "",
+      "brief": "Sets the CAN timing on the main board and optionally enables bit rate switching (BRS). On the Duet 3 MB6HC and MB6XD it also enables the second CAN bus CAN0 (RepRapFirmware 3.7.1 and later).",
       "codes": [
         "M953"
       ],
