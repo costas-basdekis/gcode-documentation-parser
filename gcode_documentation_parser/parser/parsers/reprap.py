@@ -34,11 +34,13 @@ class ReprapGcodeDocumentationParser(BaseDocumentationParser):
         return self.parse_documentation(source)
 
     def populate_temporary_directory(self, directory):
-        req = six.moves.urllib.request.Request(
+        request = six.moves.urllib.request.Request(
             self.SOURCE_URL,
-            headers={'User-Agent': self.HTTP_USER_AGENT},
+            headers={
+                'User-Agent': self.HTTP_USER_AGENT,
+            },
         )
-        with six.moves.urllib.request.urlopen(req) as f:
+        with six.moves.urllib.request.urlopen(request) as f:
             page = json.load(f)
 
         path = os.path.join(directory, "reprap-gcode-wiki-source.txt")

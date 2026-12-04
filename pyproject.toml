@@ -19,7 +19,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
-    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.11",
     "Topic :: Documentation",
 ]
 
@@ -28,34 +28,35 @@ requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.11"
 beautifulsoup4= ">=4,<4.10.0"
 wikitextparser = "^0.45.2"
 
-[tool.poetry.dev-dependencies]
-ipdb = ""
-ipython = ""
-moto = "2.2.9"
-mypy = "0.910"
-pre-commit = "2.15.0"
+[tool.poetry.group.dev.dependencies]
+ipdb = "*"
+ipython = "*"
+moto = "^5.2.6"
+mypy = "^2.4.1"
+pre-commit = "^4.7.0"
 pycodestyle = "2.7.0"
-pylint = "2.11.1"
-pytest = "6.2.5"
-pytest-env = "0.6.2"
-pytest-pythonpath = "0.7.3"
+pylint = "^4.1.5"
+pytest = "^9.2.0"
 python-dotenv = "0.19.1"
 types-beautifulsoup4 = "^4.10.11"
 types-six = "^1.16.10"
 types-PyYAML = "^6.0.4"
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.11"
 disable_error_code = "misc"
 follow_imports = "silent"
 
 [[tool.mypy.overrides]]
 module = "wikitextparser.*"
 ignore_missing_imports = true
+
+[tool.pylint.main]
+load-plugins = ["pylint.extensions.no_self_use"]
 
 [tool.pylint.messages_control]
 extension-pkg-whitelist = "pydantic"
@@ -83,7 +84,7 @@ ensure_newline_before_comments = true
 line_length = 88
 lines_after_imports = 2
 
-[tool.pytest.ini_options]
+[tool.pytest]
 minversion = "6.0"
 addopts = [
     "--doctest-modules",
@@ -104,4 +105,4 @@ env = [
     # variable already defined. If you omit it, it will always override it.
 ]
 # Add the sources to the test's PYTHONPATH
-python_paths = "gcode_documentation_parser"
+pythonpath = ["gcode_documentation_parser"]
