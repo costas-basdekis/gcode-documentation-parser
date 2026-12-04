@@ -38,7 +38,7 @@ class MarlinGcodeDocumentationParser(BaseDocumentationParser):
             gcode_files = [
                 info
                 for info in marlin_zip_file.infolist()
-                if info.filename.startswith('MarlinDocumentation-master/_gcode')
+                if info.filename.startswith('MarlinDocumentation-master/docs/gcode/')
                 and info.filename.endswith('.md')
             ]
             for info in gcode_files:
@@ -86,6 +86,8 @@ class MarlinGcodeDocumentationParser(BaseDocumentationParser):
 
     def parse_doc(self, doc):
         """Parse a document"""
+        if not doc.get("codes"):
+            return {}
         data = {
             "title": doc["title"],
             "brief": doc["brief"],
