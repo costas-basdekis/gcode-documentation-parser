@@ -1,11 +1,11 @@
 {
   "!": {
-    "date": "2026-12-04T15:34:51.733228",
+    "date": "2026-12-04T15:53:19.627379",
     "type": "meta"
   },
   "ABORT": [
     {
-      "brief": "This command terminates the manual probing tool.",
+      "brief": "Aborts the calibration process, discarding the current results. This command is only available during drift calibration.",
       "codes": [
         "ABORT"
       ],
@@ -13,72 +13,994 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "This command terminates the manual probing tool",
-      "url": "https://www.klipper3d.org/G-Codes.html#manual_probe_1"
+      "title": "[temperature_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#abort"
     }
   ],
-  "ACCEPT": [
+  "ACCELEROMETER_DEBUG_READ": [
     {
-      "brief": "This command accepts the current Z position and concludes  the manual probing tool.",
+      "brief": "queries ADXL345 register \"register\" (e.g. 44 or 0x2C). Can be useful for debugging purposes.",
       "codes": [
-        "ACCEPT"
+        "ACCELEROMETER_DEBUG_READ"
       ],
-      "id": "Klipper.ACCEPT[0]",
-      "parameters": [],
-      "related": [],
-      "source": "Klipper",
-      "title": "This command accepts the current Z position and concludes  the manual probing tool",
-      "url": "https://www.klipper3d.org/G-Codes.html#manual_probe_1"
-    }
-  ],
-  "CALIBRATE": [
-    {
-      "brief": "command",
-      "codes": [
-        "CALIBRATE"
-      ],
-      "id": "Klipper.CALIBRATE[0]",
+      "id": "Klipper.ACCELEROMETER_DEBUG_READ[0]",
       "parameters": [
         {
           "description": "",
-          "label": "GRAMS=nnn",
+          "label": "[CHIP=<config_name>]",
+          "optional": true,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "REG=<register>",
           "optional": false,
-          "tag": "GRAMSnnn",
+          "tag": "REG",
           "values": []
         }
       ],
       "related": [],
       "source": "Klipper",
-      "title": "command",
-      "url": "https://www.klipper3d.org/G-Codes.html#load_cell_calibrate"
+      "title": "[adxl345]",
+      "url": "https://www.klipper3d.org/G-Codes.html#accelerometer_debug_read"
     }
   ],
-  "CENTER": [
+  "ACCELEROMETER_DEBUG_WRITE": [
     {
-      "brief": "An X,Y coordinate for the object.",
+      "brief": "Writes raw \"value\" into a register \"register\". Both \"value\" and \"register\" can be a decimal or a hexadecimal integer. Use with care, and refer to ADXL345 data sheet for the reference.",
       "codes": [
-        "CENTER"
+        "ACCELEROMETER_DEBUG_WRITE"
       ],
-      "id": "Klipper.CENTER[0]",
+      "id": "Klipper.ACCELEROMETER_DEBUG_WRITE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[CHIP=<config_name>]",
+          "optional": true,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "REG=<register>",
+          "optional": false,
+          "tag": "REG",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VAL=<value>",
+          "optional": false,
+          "tag": "VAL",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[adxl345]",
+      "url": "https://www.klipper3d.org/G-Codes.html#accelerometer_debug_write"
+    }
+  ],
+  "ACCELEROMETER_MEASURE": [
+    {
+      "brief": "Starts accelerometer measurements at the requested number of samples per second. If CHIP is not specified it defaults to \"adxl345\". The command works in a start-stop mode: when executed for the first time, it starts the measurements, next execution stops them. The results of measurements are written to a file named /tmp/adxl345-<chip>-<name>.csv where <chip> is the name of the accelerometer chip (my_chip_name from [adxl345 my_chip_name]) and <name> is the optional NAME parameter. If NAME is not specified it defaults to the current time in \"YYYYMMDD_HHMMSS\" format. If the accelerometer does not have a name in its config section (simply [adxl345]) then <chip> part of the name is not generated.",
+      "codes": [
+        "ACCELEROMETER_MEASURE"
+      ],
+      "id": "Klipper.ACCELEROMETER_MEASURE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[CHIP=<config_name>]",
+          "optional": true,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[NAME=<value>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[adxl345]",
+      "url": "https://www.klipper3d.org/G-Codes.html#accelerometer_measure"
+    }
+  ],
+  "ACCELEROMETER_QUERY": [
+    {
+      "brief": "queries accelerometer for the current value. If CHIP is not specified it defaults to \"adxl345\". If RATE is not specified, the default value is used. This command is useful to test the connection to the ADXL345 accelerometer: one of the returned values should be a free-fall acceleration (+/- some noise of the chip).",
+      "codes": [
+        "ACCELEROMETER_QUERY"
+      ],
+      "id": "Klipper.ACCELEROMETER_QUERY[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[CHIP=<config_name>]",
+          "optional": true,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RATE=<value>]",
+          "optional": true,
+          "tag": "RATE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[adxl345]",
+      "url": "https://www.klipper3d.org/G-Codes.html#accelerometer_query"
+    }
+  ],
+  "ACTIVATE_EXTRUDER": [
+    {
+      "brief": "In a printer with multiple extruder config sections, this command changes the active hotend.",
+      "codes": [
+        "ACTIVATE_EXTRUDER"
+      ],
+      "id": "Klipper.ACTIVATE_EXTRUDER[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "EXTRUDER=<config_name>",
+          "optional": false,
+          "tag": "EXTRUDER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[extruder]",
+      "url": "https://www.klipper3d.org/G-Codes.html#activate_extruder"
+    }
+  ],
+  "ANGLE_CALIBRATE": [
+    {
+      "brief": "Perform angle calibration on the given sensor (there must be an [angle chip_name] config section that has specified a stepper parameter). IMPORTANT - this tool will command the stepper motor to move without checking the normal kinematic boundary limits. Ideally the motor should be disconnected from any printer carriage before performing calibration. If the stepper can not be disconnected from the printer, make sure the carriage is near the center of its rail before starting calibration. (The stepper motor may move forwards or backwards two full rotations during this test.) After completing this test use the SAVE_CONFIG command to save the calibration data to the config file. In order to use this tool the Python \"numpy\" package must be installed (see the measuring resonance document for more information).",
+      "codes": [
+        "ANGLE_CALIBRATE"
+      ],
+      "id": "Klipper.ANGLE_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<chip_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[angle]",
+      "url": "https://www.klipper3d.org/G-Codes.html#angle_calibrate"
+    }
+  ],
+  "ANGLE_CHIP_CALIBRATE": [
+    {
+      "brief": "Perform internal sensor calibration, if implemented (MT6826S/MT6835).",
+      "codes": [
+        "ANGLE_CHIP_CALIBRATE"
+      ],
+      "id": "Klipper.ANGLE_CHIP_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<chip_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[angle]",
+      "url": "https://www.klipper3d.org/G-Codes.html#angle_chip_calibrate"
+    }
+  ],
+  "ANGLE_DEBUG_READ": [
+    {
+      "brief": "Queries sensor register \"register\" (e.g. 44 or 0x2C). Can be useful for debugging purposes. This is only available for tle5012b chips.",
+      "codes": [
+        "ANGLE_DEBUG_READ"
+      ],
+      "id": "Klipper.ANGLE_DEBUG_READ[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<config_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "REG=<register>",
+          "optional": false,
+          "tag": "REG",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[angle]",
+      "url": "https://www.klipper3d.org/G-Codes.html#angle_debug_read"
+    }
+  ],
+  "ANGLE_DEBUG_WRITE": [
+    {
+      "brief": "Writes raw \"value\" into register \"register\". Both \"value\" and \"register\" can be a decimal or a hexadecimal integer. Use with care, and refer to sensor data sheet for the reference. This is only available for tle5012b chips.",
+      "codes": [
+        "ANGLE_DEBUG_WRITE"
+      ],
+      "id": "Klipper.ANGLE_DEBUG_WRITE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<config_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "REG=<register>",
+          "optional": false,
+          "tag": "REG",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VAL=<value>",
+          "optional": false,
+          "tag": "VAL",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[angle]",
+      "url": "https://www.klipper3d.org/G-Codes.html#angle_debug_write"
+    }
+  ],
+  "AXIS_TWIST_COMPENSATION_CALIBRATE": [
+    {
+      "brief": "AXIS_TWIST_COMPENSATION_CALIBRATE [AXIS=<X|Y>] [SAMPLE_COUNT=<value>] [MANUAL_METHOD=manual]",
+      "codes": [
+        "AXIS_TWIST_COMPENSATION_CALIBRATE"
+      ],
+      "id": "Klipper.AXIS_TWIST_COMPENSATION_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[AXIS=<X|Y>]",
+          "optional": true,
+          "tag": "AXIS",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLE_COUNT=<value>]",
+          "optional": true,
+          "tag": "SAMPLE_COUNT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MANUAL_METHOD=manual]",
+          "optional": true,
+          "tag": "MANUAL_METHOD",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[axis_twist_compensation]",
+      "url": "https://www.klipper3d.org/G-Codes.html#axis_twist_compensation_calibrate"
+    }
+  ],
+  "BED_MESH_CALIBRATE": [
+    {
+      "brief": "This command probes the bed using generated points specified by the parameters in the config. After probing, a mesh is generated and z-movement is adjusted according to the mesh. The mesh is immediately active after successful completion of BED_MESH_CALIBRATE. The mesh will be saved into a profile specified by the PROFILE parameter, or default if unspecified. If ADAPTIVE=1 is specified then the profile name will begin with adaptive- and should not be saved for reuse. See the PROBE command for details on the optional probe parameters. If METHOD=manual is specified then the manual probing tool is activated - see the MANUAL_PROBE command above for details on the additional commands available while this tool is active. The optional HORIZONTAL_MOVE_Z value overrides the horizontal_move_z option specified in the config file. If ADAPTIVE=1 is specified then the objects defined by the Gcode file being printed will be used to define the probed area. The optional ADAPTIVE_MARGIN value overrides the adaptive_margin option specified in the config file.",
+      "codes": [
+        "BED_MESH_CALIBRATE"
+      ],
+      "id": "Klipper.BED_MESH_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[PROFILE=<name>]",
+          "optional": true,
+          "tag": "PROFILE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[METHOD=manual]",
+          "optional": true,
+          "tag": "METHOD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<mesh_parameter>=<value>]",
+          "optional": true,
+          "tag": "mesh_parameter",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ADAPTIVE=1]",
+          "optional": true,
+          "tag": "ADAPTIVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ADAPTIVE_MARGIN=<value>]",
+          "optional": true,
+          "tag": "ADAPTIVE_MARGIN",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_calibrate"
+    }
+  ],
+  "BED_MESH_CLEAR": [
+    {
+      "brief": "This command clears the mesh and removes all z adjustment. It is recommended to put this in your end-gcode.",
+      "codes": [
+        "BED_MESH_CLEAR"
+      ],
+      "id": "Klipper.BED_MESH_CLEAR[0]",
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "An X,Y coordinate for the object",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_clear"
+    }
+  ],
+  "BED_MESH_MAP": [
+    {
+      "brief": "Like to BED_MESH_OUTPUT, this command prints the current state of the mesh to the terminal. Instead of printing the values in a human readable format, the state is serialized in json format. This allows octoprint plugins to easily capture the data and generate height maps approximating the bed's surface.",
+      "codes": [
+        "BED_MESH_MAP"
+      ],
+      "id": "Klipper.BED_MESH_MAP[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_map"
+    }
+  ],
+  "BED_MESH_OFFSET": [
+    {
+      "brief": "Applies X, Y, and/or ZFADE offsets to the mesh lookup. This is useful for printers with independent extruders, as an offset is necessary to produce correct Z adjustment after a tool change. Note that a ZFADE offset does not apply additional z-adjustment directly, it is used to correct the fade calculation when a gcode offset has been applied to the Z axis.",
+      "codes": [
+        "BED_MESH_OFFSET"
+      ],
+      "id": "Klipper.BED_MESH_OFFSET[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[X=<value>]",
+          "optional": true,
+          "tag": "X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[Y=<value>]",
+          "optional": true,
+          "tag": "Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ZFADE=<value]",
+          "optional": true,
+          "tag": "ZFADE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_offset"
+    }
+  ],
+  "BED_MESH_OUTPUT": [
+    {
+      "brief": "This command outputs the current probed z values and current mesh values to the terminal. If PGP=1 is specified the X, Y coordinates generated by bed_mesh, along with their associated indices, will be output to the terminal.",
+      "codes": [
+        "BED_MESH_OUTPUT"
+      ],
+      "id": "Klipper.BED_MESH_OUTPUT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "PGP=[<0:1>]",
+          "optional": false,
+          "tag": "PGP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_output"
+    }
+  ],
+  "BED_MESH_PROFILE": [
+    {
+      "brief": "This command provides profile management for mesh state. LOAD will restore the mesh state from the profile matching the supplied name. SAVE will save the current mesh state to a profile matching the supplied name. Remove will delete the profile matching the supplied name from persistent memory. Note that after SAVE or REMOVE operations have been run the SAVE_CONFIG gcode must be run to make the changes to persistent memory permanent.",
+      "codes": [
+        "BED_MESH_PROFILE"
+      ],
+      "id": "Klipper.BED_MESH_PROFILE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "LOAD=<name>",
+          "optional": false,
+          "tag": "LOAD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "SAVE=<name>",
+          "optional": false,
+          "tag": "SAVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "REMOVE=<name>",
+          "optional": false,
+          "tag": "REMOVE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_mesh]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_mesh_profile"
+    }
+  ],
+  "BED_SCREWS_ADJUST": [
+    {
+      "brief": "This command will invoke the bed screws adjustment tool. It will command the nozzle to different locations (as defined in the config file) and allow one to make adjustments to the bed screws so that the bed is a constant distance from the nozzle.",
+      "codes": [
+        "BED_SCREWS_ADJUST"
+      ],
+      "id": "Klipper.BED_SCREWS_ADJUST[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_screws]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_screws_adjust"
+    }
+  ],
+  "BED_TILT_CALIBRATE": [
+    {
+      "brief": "This command will probe the points specified in the config and then recommend updated x and y tilt adjustments. See the PROBE command for details on the optional probe parameters. If METHOD=manual is specified then the manual probing tool is activated - see the MANUAL_PROBE command above for details on the additional commands available while this tool is active. The optional HORIZONTAL_MOVE_Z value overrides the horizontal_move_z option specified in the config file.",
+      "codes": [
+        "BED_TILT_CALIBRATE"
+      ],
+      "id": "Klipper.BED_TILT_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[METHOD=manual]",
+          "optional": true,
+          "tag": "METHOD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bed_tilt]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bed_tilt_calibrate"
+    }
+  ],
+  "BLTOUCH_DEBUG": [
+    {
+      "brief": "This sends a command to the BLTouch. It may be useful for debugging. Available commands are: pin_down, touch_mode, pin_up, self_test, reset. A BL-Touch V3.0 or V3.1 may also support set_5V_output_mode, set_OD_output_mode, output_mode_store commands.",
+      "codes": [
+        "BLTOUCH_DEBUG"
+      ],
+      "id": "Klipper.BLTOUCH_DEBUG[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "COMMAND=<command>",
+          "optional": false,
+          "tag": "COMMAND",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bltouch]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bltouch_debug"
+    }
+  ],
+  "BLTOUCH_STORE": [
+    {
+      "brief": "This stores an output mode in the EEPROM of a BLTouch V3.1 Available output_modes are: 5V, OD",
+      "codes": [
+        "BLTOUCH_STORE"
+      ],
+      "id": "Klipper.BLTOUCH_STORE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "MODE=<output_mode>",
+          "optional": false,
+          "tag": "MODE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[bltouch]",
+      "url": "https://www.klipper3d.org/G-Codes.html#bltouch_store"
+    }
+  ],
+  "CALC_MEASURED_SKEW": [
+    {
+      "brief": "Calculates and reports the skew (in radians and degrees) based on a measured print. This can be useful for determining the printer's current skew after correction has been applied. It may also be useful before correction is applied to determine if skew correction is necessary. See Skew Correction for details on skew calibration objects and measurements.",
+      "codes": [
+        "CALC_MEASURED_SKEW"
+      ],
+      "id": "Klipper.CALC_MEASURED_SKEW[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[AC=<ac_length>]",
+          "optional": true,
+          "tag": "AC",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[BD=<bd_length>]",
+          "optional": true,
+          "tag": "BD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[AD=<ad_length>]",
+          "optional": true,
+          "tag": "AD",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[skew_correction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#calc_measured_skew"
+    }
+  ],
+  "CANCEL_PRINT": [
+    {
+      "brief": "Cancels the current print.",
+      "codes": [
+        "CANCEL_PRINT"
+      ],
+      "id": "Klipper.CANCEL_PRINT[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pause_resume]",
+      "url": "https://www.klipper3d.org/G-Codes.html#cancel_print"
+    }
+  ],
+  "CLEAR_PAUSE": [
+    {
+      "brief": "Clears the current paused state without resuming the print. This is useful if one decides to cancel a print after a PAUSE. It is recommended to add this to your start gcode to make sure the paused state is fresh for each print.",
+      "codes": [
+        "CLEAR_PAUSE"
+      ],
+      "id": "Klipper.CLEAR_PAUSE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pause_resume]",
+      "url": "https://www.klipper3d.org/G-Codes.html#clear_pause"
+    }
+  ],
+  "DELTA_ANALYZE": [
+    {
+      "brief": "This command is used during enhanced delta calibration. See Delta Calibrate for details.",
+      "codes": [
+        "DELTA_ANALYZE"
+      ],
+      "id": "Klipper.DELTA_ANALYZE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[delta_calibrate]",
+      "url": "https://www.klipper3d.org/G-Codes.html#delta_analyze"
+    }
+  ],
+  "DELTA_CALIBRATE": [
+    {
+      "brief": "This command will probe seven points on the bed and recommend updated endstop positions, tower angles, and radius. See the PROBE command for details on the optional probe parameters. If METHOD=manual is specified then the manual probing tool is activated - see the MANUAL_PROBE command above for details on the additional commands available while this tool is active. The optional HORIZONTAL_MOVE_Z value overrides the horizontal_move_z option specified in the config file.",
+      "codes": [
+        "DELTA_CALIBRATE"
+      ],
+      "id": "Klipper.DELTA_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[METHOD=manual]",
+          "optional": true,
+          "tag": "METHOD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[delta_calibrate]",
+      "url": "https://www.klipper3d.org/G-Codes.html#delta_calibrate_1"
+    }
+  ],
+  "DISABLE_FILAMENT_WIDTH_LOG": [
+    {
+      "brief": "Turn off diameter logging.",
+      "codes": [
+        "DISABLE_FILAMENT_WIDTH_LOG"
+      ],
+      "id": "Klipper.DISABLE_FILAMENT_WIDTH_LOG[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#disable_filament_width_log"
+    }
+  ],
+  "DISABLE_FILAMENT_WIDTH_SENSOR": [
+    {
+      "brief": "Turn off the filament width sensor and stop using it for flow compensation. Resets flow rate to 100%.",
+      "codes": [
+        "DISABLE_FILAMENT_WIDTH_SENSOR"
+      ],
+      "id": "Klipper.DISABLE_FILAMENT_WIDTH_SENSOR[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#disable_filament_width_sensor"
+    }
+  ],
+  "DUMP_TMC": [
+    {
+      "brief": "This command will read all TMC driver registers and report their values. If a REGISTER is provided, only the specified register will be dumped.",
+      "codes": [
+        "DUMP_TMC"
+      ],
+      "id": "Klipper.DUMP_TMC[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[REGISTER=<name>]",
+          "optional": true,
+          "tag": "REGISTER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[tmcXXXX]",
+      "url": "https://www.klipper3d.org/G-Codes.html#dump_tmc"
+    }
+  ],
+  "ENABLE_FILAMENT_WIDTH_LOG": [
+    {
+      "brief": "Turn on diameter logging.",
+      "codes": [
+        "ENABLE_FILAMENT_WIDTH_LOG"
+      ],
+      "id": "Klipper.ENABLE_FILAMENT_WIDTH_LOG[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#enable_filament_width_log"
+    }
+  ],
+  "ENABLE_FILAMENT_WIDTH_SENSOR": [
+    {
+      "brief": "Turn on the filament width sensor and enable or disable flow compensation. If FLOW_COMPENSATION is not specified, the current flow compensation state is preserved.",
+      "codes": [
+        "ENABLE_FILAMENT_WIDTH_SENSOR"
+      ],
+      "id": "Klipper.ENABLE_FILAMENT_WIDTH_SENSOR[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[FLOW_COMPENSATION=[0|1]",
+          "optional": true,
+          "tag": "FLOW_COMPENSATION",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#enable_filament_width_sensor"
+    }
+  ],
+  "ENDSTOP_PHASE_CALIBRATE": [
+    {
+      "brief": "If no STEPPER parameter is provided then this command will reports statistics on endstop stepper phases during past homing operations. When a STEPPER parameter is provided it arranges for the given endstop phase setting to be written to the config file (in conjunction with the SAVE_CONFIG command).",
+      "codes": [
+        "ENDSTOP_PHASE_CALIBRATE"
+      ],
+      "id": "Klipper.ENDSTOP_PHASE_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[STEPPER=<config_name>]",
+          "optional": true,
+          "tag": "STEPPER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[endstop_phase]",
+      "url": "https://www.klipper3d.org/G-Codes.html#endstop_phase_calibrate"
+    }
+  ],
+  "EXCLUDE_OBJECT": [
+    {
+      "brief": "With no parameters, this will return a list of all currently excluded objects.",
+      "codes": [
+        "EXCLUDE_OBJECT"
+      ],
+      "id": "Klipper.EXCLUDE_OBJECT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=object_name]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CURRENT=1]",
+          "optional": true,
+          "tag": "CURRENT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RESET=1]",
+          "optional": true,
+          "tag": "RESET",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[exclude_object]",
+      "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_1"
+    }
+  ],
+  "EXCLUDE_OBJECT_DEFINE": [
+    {
+      "brief": "Provides a summary of an object in the file.",
+      "codes": [
+        "EXCLUDE_OBJECT_DEFINE"
+      ],
+      "id": "Klipper.EXCLUDE_OBJECT_DEFINE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=object_name",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CENTER=X,Y]",
+          "optional": true,
+          "tag": "CENTER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[POLYGON=[[x,y],...]]",
+          "optional": true,
+          "tag": "POLYGON",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RESET=1]",
+          "optional": true,
+          "tag": "RESET",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[JSON=1]",
+          "optional": true,
+          "tag": "JSON",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[exclude_object]",
       "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_define"
     }
   ],
-  "FACTOR": [
+  "EXCLUDE_OBJECT_END": [
     {
-      "brief": "and",
+      "brief": "Denotes the end of the object's gcode for the layer. It is paired with EXCLUDE_OBJECT_START. A NAME parameter is optional, and will only warn when the provided name does not match the current object.",
       "codes": [
-        "FACTOR"
+        "EXCLUDE_OBJECT_END"
       ],
-      "id": "Klipper.FACTOR[0]",
+      "id": "Klipper.EXCLUDE_OBJECT_END[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=object_name]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[exclude_object]",
+      "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_end"
+    }
+  ],
+  "EXCLUDE_OBJECT_START": [
+    {
+      "brief": "This command takes a NAME parameter and denotes the start of the gcode for an object on the current layer.",
+      "codes": [
+        "EXCLUDE_OBJECT_START"
+      ],
+      "id": "Klipper.EXCLUDE_OBJECT_START[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "NAME=object_name",
+          "optional": false,
+          "tag": "NAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[exclude_object]",
+      "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_start"
+    }
+  ],
+  "FIRMWARE_RESTART": [
+    {
+      "brief": "This is similar to a RESTART command, but it also clears any error state from the micro-controller.",
+      "codes": [
+        "FIRMWARE_RESTART"
+      ],
+      "id": "Klipper.FIRMWARE_RESTART[0]",
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "and",
-      "url": "https://www.klipper3d.org/G-Codes.html#tuning_tower_1"
+      "title": "[gcode]",
+      "url": "https://www.klipper3d.org/G-Codes.html#firmware_restart"
+    }
+  ],
+  "FORCE_MOVE": [
+    {
+      "brief": "This command will forcibly move the given stepper the given distance (in mm) at the given constant velocity (in mm/s). If ACCEL is specified and is greater than zero, then the given acceleration (in mm/s^2) will be used; otherwise no acceleration is performed. No boundary checks are performed; no kinematic updates are made; other parallel steppers on an axis will not be moved. Use caution as an incorrect command could cause damage! Using this command will almost certainly place the low-level kinematics in an incorrect state; issue a G28 afterwards to reset the kinematics. This command is intended for low-level diagnostics and debugging.",
+      "codes": [
+        "FORCE_MOVE"
+      ],
+      "id": "Klipper.FORCE_MOVE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<config_name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "DISTANCE=<value>",
+          "optional": false,
+          "tag": "DISTANCE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VELOCITY=<value>",
+          "optional": false,
+          "tag": "VELOCITY",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL=<value>]",
+          "optional": true,
+          "tag": "ACCEL",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[force_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#force_move_1"
     }
   ],
   "G0": [
@@ -163,35 +1085,35 @@
       "parameters": [
         {
           "description": "",
-          "label": "[X<Xpos>]",
+          "label": "[X<pos>]",
           "optional": true,
           "tag": "X",
           "values": []
         },
         {
           "description": "",
-          "label": "[Y<Ypos>]",
+          "label": "[Y<pos>]",
           "optional": true,
           "tag": "Y",
           "values": []
         },
         {
           "description": "",
-          "label": "[Z<Zpos>]",
+          "label": "[Z<pos>]",
           "optional": true,
           "tag": "Z",
           "values": []
         },
         {
           "description": "",
-          "label": "[E<Epos>]",
+          "label": "[E<pos>]",
           "optional": true,
           "tag": "E",
           "values": []
         },
         {
           "description": "",
-          "label": "[F<Fspeed>]",
+          "label": "[F<speed>]",
           "optional": true,
           "tag": "F",
           "values": []
@@ -199,7 +1121,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Move (G0 or G1)",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -275,7 +1197,7 @@
   ],
   "G10": [
     {
-      "brief": "",
+      "brief": "Retracts the extruder using the currently configured parameters.",
       "codes": [
         "G10"
       ],
@@ -421,7 +1343,7 @@
   ],
   "G11": [
     {
-      "brief": "",
+      "brief": "Unretracts the extruder using the currently configured parameters.",
       "codes": [
         "G11"
       ],
@@ -931,7 +1853,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Move to origin",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -1677,7 +2599,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "P<Pmilliseconds>",
+          "label": "P<milliseconds>",
           "optional": false,
           "tag": "P",
           "values": []
@@ -1685,7 +2607,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Dwell",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -2466,7 +3388,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Use absolute/relative coordinates",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -2483,6 +3405,18 @@
     }
   ],
   "G91": [
+    {
+      "brief": "",
+      "codes": [
+        "G91"
+      ],
+      "id": "Klipper.G91[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "Use absolute/relative coordinates",
+      "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
+    },
     {
       "brief": "",
       "codes": [
@@ -2506,28 +3440,28 @@
       "parameters": [
         {
           "description": "",
-          "label": "[X<Xpos>]",
+          "label": "[X<pos>]",
           "optional": true,
           "tag": "X",
           "values": []
         },
         {
           "description": "",
-          "label": "[Y<Ypos>]",
+          "label": "[Y<pos>]",
           "optional": true,
           "tag": "Y",
           "values": []
         },
         {
           "description": "",
-          "label": "[Z<Zpos>]",
+          "label": "[Z<pos>]",
           "optional": true,
           "tag": "Z",
           "values": []
         },
         {
           "description": "",
-          "label": "[E<Epos>]",
+          "label": "[E<pos>]",
           "optional": true,
           "tag": "E",
           "values": []
@@ -2535,7 +3469,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set position",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -2798,6 +3732,106 @@
       "url": "https://reprap.org/wiki/G-code#G99:_Deactivate_farm_mode"
     }
   ],
+  "GET_CURRENT_SKEW": [
+    {
+      "brief": "Reports the current printer skew for each plane in both radians and degrees. The skew is calculated based on parameters provided via the SET_SKEW gcode.",
+      "codes": [
+        "GET_CURRENT_SKEW"
+      ],
+      "id": "Klipper.GET_CURRENT_SKEW[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[skew_correction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#get_current_skew"
+    }
+  ],
+  "GET_POSITION": [
+    {
+      "brief": "Return information on the current location of the toolhead. See the developer documentation of GET_POSITION output for more information.",
+      "codes": [
+        "GET_POSITION"
+      ],
+      "id": "Klipper.GET_POSITION[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#get_position"
+    }
+  ],
+  "GET_RETRACTION": [
+    {
+      "brief": "Queries the current parameters used by firmware retraction and displays them on the terminal.",
+      "codes": [
+        "GET_RETRACTION"
+      ],
+      "id": "Klipper.GET_RETRACTION[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[firmware_retraction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#get_retraction"
+    }
+  ],
+  "HELP": [
+    {
+      "brief": "Report the list of available extended G-Code commands.",
+      "codes": [
+        "HELP"
+      ],
+      "id": "Klipper.HELP[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode]",
+      "url": "https://www.klipper3d.org/G-Codes.html#help"
+    }
+  ],
+  "INIT_TMC": [
+    {
+      "brief": "This command will initialize the TMC registers. Needed to re-enable the driver if power to the chip is turned off then back on.",
+      "codes": [
+        "INIT_TMC"
+      ],
+      "id": "Klipper.INIT_TMC[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[tmcXXXX]",
+      "url": "https://www.klipper3d.org/G-Codes.html#init_tmc"
+    }
+  ],
+  "LDC_CALIBRATE_DRIVE_CURRENT": [
+    {
+      "brief": "This tool will calibrate the ldc1612 DRIVE_CURRENT0 register. Prior to using this tool, move the sensor so that it is near the center of the bed and about 20mm above the bed surface. Run this command to determine an appropriate DRIVE_CURRENT for the sensor. After running this command use the SAVE_CONFIG command to store that new setting in the printer.cfg config file.",
+      "codes": [
+        "LDC_CALIBRATE_DRIVE_CURRENT"
+      ],
+      "id": "Klipper.LDC_CALIBRATE_DRIVE_CURRENT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<config_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe_eddy_current]",
+      "url": "https://www.klipper3d.org/G-Codes.html#ldc_calibrate_drive_current"
+    }
+  ],
   "M0": [
     {
       "brief": "",
@@ -2919,14 +3953,14 @@
       "parameters": [
         {
           "description": "",
-          "label": "[T<Tindex>]",
+          "label": "[T<index>]",
           "optional": true,
           "tag": "T",
           "values": []
         },
         {
           "description": "",
-          "label": "[S<Stemperature>]",
+          "label": "[S<temperature>]",
           "optional": true,
           "tag": "S",
           "values": []
@@ -2934,7 +3968,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set extruder temperature",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3025,7 +4059,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Get extruder temperature",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3051,7 +4085,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Svalue>",
+          "label": "S<value>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -3059,7 +4093,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set fan speed",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3124,7 +4158,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Turn fan off",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3176,14 +4210,14 @@
       "parameters": [
         {
           "description": "",
-          "label": "[T<Tindex>]",
+          "label": "[T<index>]",
           "optional": true,
           "tag": "T",
           "values": []
         },
         {
           "description": "",
-          "label": "S<Stemperature>",
+          "label": "S<temperature>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -3191,7 +4225,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set extruder temperature and wait",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3402,7 +4436,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Emergency stop",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3462,7 +4496,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Get current position",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3488,7 +4522,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Get firmware version",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -3587,7 +4621,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Display Message",
       "url": "https://www.klipper3d.org/G-Codes.html#display_status"
     },
     {
@@ -3617,7 +4651,7 @@
   ],
   "M118": [
     {
-      "brief": "",
+      "brief": "echo the message prepended with the configured default prefix (or echo: if no prefix is configured).",
       "codes": [
         "M118"
       ],
@@ -3686,7 +4720,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Get Endstop Status",
       "url": "https://www.klipper3d.org/G-Codes.html#query_endstops"
     },
     {
@@ -4390,7 +5424,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "[S<Stemperature>]",
+          "label": "[S<temperature>]",
           "optional": true,
           "tag": "S",
           "values": []
@@ -4398,7 +5432,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set bed temperature",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -4985,7 +6019,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Turn off motors",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -5047,7 +6081,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Stemperature>",
+          "label": "S<temperature>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -5055,7 +6089,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set bed temperature and wait",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -5175,7 +6209,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "List SD card",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -5429,7 +6463,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Svalue>",
+          "label": "S<value>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -5437,7 +6471,34 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set acceleration",
+      "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
+    },
+    {
+      "brief": "",
+      "codes": [
+        "M204"
+      ],
+      "id": "Klipper.M204[1]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "P<value>",
+          "optional": false,
+          "tag": "P",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "T<value>",
+          "optional": false,
+          "tag": "T",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "Set acceleration",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -5762,7 +6823,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Initialize SD card",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -5938,7 +6999,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Spercent>",
+          "label": "S<percent>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -5946,7 +7007,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set speed factor override percentage",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -5999,7 +7060,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Spercent>",
+          "label": "S<percent>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -6007,7 +7068,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set extrude factor override percentage",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -6207,7 +7268,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Select SD file",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -6275,7 +7336,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Start/resume SD print",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -6369,7 +7430,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Pause SD print",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -6488,7 +7549,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "S<Soffset>",
+          "label": "S<offset>",
           "optional": false,
           "tag": "S",
           "values": []
@@ -6496,7 +7557,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set SD position",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -6621,7 +7682,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Report SD print status",
       "url": "https://www.klipper3d.org/G-Codes.html#virtual_sdcard"
     },
     {
@@ -8143,7 +9204,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Wait for current moves to finish",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -12713,7 +13774,7 @@
       "parameters": [
         {
           "description": "",
-          "label": "P<Ppercent>",
+          "label": "P<percent>",
           "optional": false,
           "tag": "P",
           "values": []
@@ -12721,7 +13782,7 @@
       ],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Set build percentage",
       "url": "https://www.klipper3d.org/G-Codes.html#display_status"
     },
     {
@@ -13139,6 +14200,18 @@
       "codes": [
         "M82"
       ],
+      "id": "Klipper.M82[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "Force relative distances for extrusion",
+      "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
+    },
+    {
+      "brief": "",
+      "codes": [
+        "M82"
+      ],
       "id": "RepRap.M82[0]",
       "parameters": [],
       "related": [],
@@ -13171,7 +14244,7 @@
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "",
+      "title": "Force relative distances for extrusion",
       "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
     },
     {
@@ -13188,6 +14261,18 @@
     }
   ],
   "M84": [
+    {
+      "brief": "",
+      "codes": [
+        "M84"
+      ],
+      "id": "Klipper.M84[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "Turn off motors",
+      "url": "https://www.klipper3d.org/G-Codes.html#g-code-commands"
+    },
     {
       "brief": "",
       "codes": [
@@ -15200,175 +16285,2617 @@
       "url": "https://reprap.org/wiki/G-code#M999:_Restart_after_being_stopped_by_error"
     }
   ],
-  "METHOD": [
+  "MANUAL_PROBE": [
     {
-      "brief": "parameter is specified then the default  behavior is for the toolhead to descend until the sensor detects  that the distance to the bed is at or below the",
+      "brief": "Run a helper script useful for measuring the height of the nozzle at a given location. If SPEED is specified, it sets the speed of TESTZ commands (the default is 5mm/s). During a manual probe, the following additional commands are available:",
       "codes": [
-        "METHOD"
+        "MANUAL_PROBE"
       ],
-      "id": "Klipper.METHOD[0]",
-      "parameters": [],
-      "related": [],
-      "source": "Klipper",
-      "title": "parameter is specified then the default  behavior is for the toolhead to descend until the sensor detects  that the distance to the bed is at or below the",
-      "url": "https://www.klipper3d.org/G-Codes.html#probe_eddy_current"
-    }
-  ],
-  "NAME": [
-    {
-      "brief": "This parameter is required.  It is the identifier used by other    commands in this module.",
-      "codes": [
-        "NAME"
-      ],
-      "id": "Klipper.NAME[0]",
-      "parameters": [],
-      "related": [],
-      "source": "Klipper",
-      "title": "This parameter is required",
-      "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_define"
-    }
-  ],
-  "POLYGON": [
-    {
-      "brief": "An array of X,Y coordinates that provide an outline for the    object.",
-      "codes": [
-        "POLYGON"
-      ],
-      "id": "Klipper.POLYGON[0]",
-      "parameters": [],
-      "related": [],
-      "source": "Klipper",
-      "title": "An array of X,Y coordinates that provide an outline for the    object",
-      "url": "https://www.klipper3d.org/G-Codes.html#exclude_object_define"
-    }
-  ],
-  "RESPOND": [
-    {
-      "brief": "echo the message  prepended with",
-      "codes": [
-        "RESPOND"
-      ],
-      "id": "Klipper.RESPOND[0]",
+      "id": "Klipper.MANUAL_PROBE[0]",
       "parameters": [
         {
           "description": "",
-          "label": "PREFIX=<prefix>",
+          "label": "[SPEED=<speed>]",
+          "optional": true,
+          "tag": "SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[manual_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#manual_probe_1"
+    }
+  ],
+  "MANUAL_STEPPER": [
+    {
+      "brief": "This command will alter the state of the stepper. Use the ENABLE parameter to enable/disable the stepper. Use the SET_POSITION parameter to force the stepper to think it is at the given position. Use the MOVE parameter to request a movement to the given position. If SPEED and/or ACCEL is specified then the given values will be used instead of the defaults specified in the config file. If an ACCEL of zero is specified then no acceleration will be performed. Normally future G-Code commands will be scheduled to run after the stepper move completes, however if a manual stepper move uses SYNC=0 then future G-Code movement commands may run in parallel with the stepper movement.",
+      "codes": [
+        "MANUAL_STEPPER"
+      ],
+      "id": "Klipper.MANUAL_STEPPER[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=config_name",
           "optional": false,
-          "tag": "PREFIX",
+          "tag": "STEPPER",
           "values": []
         },
         {
           "description": "",
-          "label": "MSG=\"<message>\"",
-          "optional": false,
-          "tag": "MSG\"",
+          "label": "[ENABLE=[0|1]]",
+          "optional": true,
+          "tag": "ENABLE",
           "values": []
-        }
-      ],
-      "related": [],
-      "source": "Klipper",
-      "title": "echo the message  prepended with",
-      "url": "https://www.klipper3d.org/G-Codes.html#respond_1"
-    }
-  ],
-  "SET_DISPLAY_TEXT": [
-    {
-      "brief": "Performs the equivalent of M117,  setting the supplied",
-      "codes": [
-        "SET_DISPLAY_TEXT"
-      ],
-      "id": "Klipper.SET_DISPLAY_TEXT[0]",
-      "parameters": [
+        },
         {
           "description": "",
-          "label": "MSG=<message>",
-          "optional": false,
-          "tag": "MSG",
+          "label": "[SET_POSITION=<pos>]",
+          "optional": true,
+          "tag": "SET_POSITION",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SPEED=<speed>]",
+          "optional": true,
+          "tag": "SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL=<accel>]",
+          "optional": true,
+          "tag": "ACCEL",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE=<pos>]",
+          "optional": true,
+          "tag": "MOVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SYNC=0]]",
+          "optional": true,
+          "tag": "SYNC",
           "values": []
         }
       ],
       "related": [],
       "source": "Klipper",
-      "title": "Performs the equivalent of M117,  setting the supplied",
-      "url": "https://www.klipper3d.org/G-Codes.html#display_status"
+      "title": "[manual_stepper]",
+      "url": "https://www.klipper3d.org/G-Codes.html#manual_stepper_1"
     }
   ],
-  "STEP_DELTA": [
+  "MEASURE_AXES_NOISE": [
     {
-      "brief": "and",
+      "brief": "Measures and outputs the noise for all axes of all enabled accelerometer chips.",
       "codes": [
-        "STEP_DELTA"
+        "MEASURE_AXES_NOISE"
       ],
-      "id": "Klipper.STEP_DELTA[0]",
+      "id": "Klipper.MEASURE_AXES_NOISE[0]",
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "and",
+      "title": "[resonance_tester]",
+      "url": "https://www.klipper3d.org/G-Codes.html#measure_axes_noise"
+    }
+  ],
+  "PALETTE_CLEAR": [
+    {
+      "brief": "This command instructs the Palette 2 to clear all of the input and output paths of filament.",
+      "codes": [
+        "PALETTE_CLEAR"
+      ],
+      "id": "Klipper.PALETTE_CLEAR[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[palette2]",
+      "url": "https://www.klipper3d.org/G-Codes.html#palette_clear"
+    }
+  ],
+  "PALETTE_CONNECT": [
+    {
+      "brief": "This command initializes the connection with the Palette 2.",
+      "codes": [
+        "PALETTE_CONNECT"
+      ],
+      "id": "Klipper.PALETTE_CONNECT[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[palette2]",
+      "url": "https://www.klipper3d.org/G-Codes.html#palette_connect"
+    }
+  ],
+  "PALETTE_CUT": [
+    {
+      "brief": "This command instructs the Palette 2 to cut the filament currently loaded in the splice core.",
+      "codes": [
+        "PALETTE_CUT"
+      ],
+      "id": "Klipper.PALETTE_CUT[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[palette2]",
+      "url": "https://www.klipper3d.org/G-Codes.html#palette_cut"
+    }
+  ],
+  "PALETTE_DISCONNECT": [
+    {
+      "brief": "This command disconnects from the Palette 2.",
+      "codes": [
+        "PALETTE_DISCONNECT"
+      ],
+      "id": "Klipper.PALETTE_DISCONNECT[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[palette2]",
+      "url": "https://www.klipper3d.org/G-Codes.html#palette_disconnect"
+    }
+  ],
+  "PALETTE_SMART_LOAD": [
+    {
+      "brief": "This command start the smart load sequence on the Palette 2. Filament is loaded automatically by extruding it the distance calibrated on the device for the printer, and instructs the Palette 2 once the loading has been completed. This command is the same as pressing Smart Load directly on the Palette 2 screen after the filament load is complete.",
+      "codes": [
+        "PALETTE_SMART_LOAD"
+      ],
+      "id": "Klipper.PALETTE_SMART_LOAD[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[palette2]",
+      "url": "https://www.klipper3d.org/G-Codes.html#palette_smart_load"
+    }
+  ],
+  "PAUSE": [
+    {
+      "brief": "Pauses the current print. The current position is captured for restoration upon resume.",
+      "codes": [
+        "PAUSE"
+      ],
+      "id": "Klipper.PAUSE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pause_resume]",
+      "url": "https://www.klipper3d.org/G-Codes.html#pause"
+    }
+  ],
+  "PID_CALIBRATE": [
+    {
+      "brief": "Perform a PID calibration test. The specified heater will be enabled until the specified target temperature is reached, and then the heater will be turned off and on for several cycles. If the WRITE_FILE parameter is enabled, then the file /tmp/heattest.txt will be created with a log of all temperature samples taken during the test.",
+      "codes": [
+        "PID_CALIBRATE"
+      ],
+      "id": "Klipper.PID_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "HEATER=<config_name>",
+          "optional": false,
+          "tag": "HEATER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "TARGET=<temperature>",
+          "optional": false,
+          "tag": "TARGET",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[WRITE_FILE=1]",
+          "optional": true,
+          "tag": "WRITE_FILE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pid_calibrate]",
+      "url": "https://www.klipper3d.org/G-Codes.html#pid_calibrate_1"
+    }
+  ],
+  "PROBE": [
+    {
+      "brief": "Move the nozzle downwards until the probe triggers. If any of the optional parameters are provided they override their equivalent setting in the probe config section.",
+      "codes": [
+        "PROBE"
+      ],
+      "id": "Klipper.PROBE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[PROBE_SPEED=<mm/s>]",
+          "optional": true,
+          "tag": "PROBE_SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[LIFT_SPEED=<mm/s>]",
+          "optional": true,
+          "tag": "LIFT_SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLES=<count>]",
+          "optional": true,
+          "tag": "SAMPLES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLE_RETRACT_DIST=<mm>]",
+          "optional": true,
+          "tag": "SAMPLE_RETRACT_DIST",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLES_TOLERANCE=<mm>]",
+          "optional": true,
+          "tag": "SAMPLES_TOLERANCE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLES_TOLERANCE_RETRIES=<count>]",
+          "optional": true,
+          "tag": "SAMPLES_TOLERANCE_RETRIES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLES_RESULT=median|average]",
+          "optional": true,
+          "tag": "SAMPLES_RESULT",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#probe_1"
+    }
+  ],
+  "PROBE_ACCURACY": [
+    {
+      "brief": "Calculate the maximum, minimum, average, median, and standard deviation of multiple probe samples. By default, 10 SAMPLES are taken. Otherwise the optional parameters default to their equivalent setting in the probe config section.",
+      "codes": [
+        "PROBE_ACCURACY"
+      ],
+      "id": "Klipper.PROBE_ACCURACY[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[PROBE_SPEED=<mm/s>]",
+          "optional": true,
+          "tag": "PROBE_SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLES=<count>]",
+          "optional": true,
+          "tag": "SAMPLES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAMPLE_RETRACT_DIST=<mm>]",
+          "optional": true,
+          "tag": "SAMPLE_RETRACT_DIST",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#probe_accuracy"
+    }
+  ],
+  "PROBE_CALIBRATE": [
+    {
+      "brief": "Run a helper script useful for calibrating the probe's z_offset. See the PROBE command for details on the optional probe parameters. See the MANUAL_PROBE command for details on the SPEED parameter and the additional commands available while the tool is active. Please note, the PROBE_CALIBRATE command uses the speed variable to move in XY direction as well as Z.",
+      "codes": [
+        "PROBE_CALIBRATE"
+      ],
+      "id": "Klipper.PROBE_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[SPEED=<speed>]",
+          "optional": true,
+          "tag": "SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#probe_calibrate"
+    }
+  ],
+  "PROBE_EDDY_CURRENT_CALIBRATE": [
+    {
+      "brief": "This starts a tool that calibrates the sensor resonance frequencies to corresponding Z heights. The tool will take a couple of minutes to complete. After completion, use the SAVE_CONFIG command to store the results in the printer.cfg file.",
+      "codes": [
+        "PROBE_EDDY_CURRENT_CALIBRATE"
+      ],
+      "id": "Klipper.PROBE_EDDY_CURRENT_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CHIP=<config_name>",
+          "optional": false,
+          "tag": "CHIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MANUAL_METHOD=manual]",
+          "optional": true,
+          "tag": "MANUAL_METHOD",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe_eddy_current]",
+      "url": "https://www.klipper3d.org/G-Codes.html#probe_eddy_current_calibrate"
+    }
+  ],
+  "PROBE_EDDY_CURRENT_TAP_CALIBRATE": [
+    {
+      "brief": "This starts a tool that can calibrate the probe's \"tap_threshold\" parameter. See the eddy probe documentation for details.",
+      "codes": [
+        "PROBE_EDDY_CURRENT_TAP_CALIBRATE"
+      ],
+      "id": "Klipper.PROBE_EDDY_CURRENT_TAP_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[TAP=guess|refine|verify]",
+          "optional": true,
+          "tag": "TAP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe_eddy_current]",
+      "url": "https://www.klipper3d.org/G-Codes.html#probe_eddy_current_tap_calibrate"
+    }
+  ],
+  "QUAD_GANTRY_LEVEL": [
+    {
+      "brief": "This command will probe the points specified in the config and then make independent adjustments to each Z stepper to compensate for tilt. See the PROBE command for details on the optional probe parameters. The optional RETRIES, RETRY_TOLERANCE, and HORIZONTAL_MOVE_Z values override those options specified in the config file.",
+      "codes": [
+        "QUAD_GANTRY_LEVEL"
+      ],
+      "id": "Klipper.QUAD_GANTRY_LEVEL[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[RETRIES=<value>]",
+          "optional": true,
+          "tag": "RETRIES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RETRY_TOLERANCE=<value>]",
+          "optional": true,
+          "tag": "RETRY_TOLERANCE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[quad_gantry_level]",
+      "url": "https://www.klipper3d.org/G-Codes.html#quad_gantry_level_1"
+    }
+  ],
+  "QUERY_ADC": [
+    {
+      "brief": "Report the last analog value received for a configured analog pin. If NAME is not provided, the list of available adc names are reported. If PULLUP is provided (as a value in Ohms), the raw analog value along with the equivalent resistance given that pullup is reported.",
+      "codes": [
+        "QUERY_ADC"
+      ],
+      "id": "Klipper.QUERY_ADC[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=<config_name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[PULLUP=<value>]",
+          "optional": true,
+          "tag": "PULLUP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[query_adc]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_adc_1"
+    }
+  ],
+  "QUERY_ENDSTOPS": [
+    {
+      "brief": "Probe the axis endstops and report if they are \"triggered\" or in an \"open\" state. This command is typically used to verify that an endstop is working correctly.",
+      "codes": [
+        "QUERY_ENDSTOPS"
+      ],
+      "id": "Klipper.QUERY_ENDSTOPS[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[query_endstops]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_endstops_1"
+    }
+  ],
+  "QUERY_FILAMENT_SENSOR": [
+    {
+      "brief": "Queries the current status of the filament sensor. The data displayed on the terminal will depend on the sensor type defined in the configuration.",
+      "codes": [
+        "QUERY_FILAMENT_SENSOR"
+      ],
+      "id": "Klipper.QUERY_FILAMENT_SENSOR[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "SENSOR=<sensor_name>",
+          "optional": false,
+          "tag": "SENSOR",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[filament_switch_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_filament_sensor"
+    }
+  ],
+  "QUERY_FILAMENT_WIDTH": [
+    {
+      "brief": "Return the current measured filament width, the state of the width sensor, the state of the filament sensor and the state of flow compensation.",
+      "codes": [
+        "QUERY_FILAMENT_WIDTH"
+      ],
+      "id": "Klipper.QUERY_FILAMENT_WIDTH[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_filament_width"
+    }
+  ],
+  "QUERY_PROBE": [
+    {
+      "brief": "Report the current status of the probe (\"triggered\" or \"open\").",
+      "codes": [
+        "QUERY_PROBE"
+      ],
+      "id": "Klipper.QUERY_PROBE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_probe"
+    }
+  ],
+  "QUERY_RAW_FILAMENT_WIDTH": [
+    {
+      "brief": "Return the current ADC channel readings and RAW sensor value for calibration points.",
+      "codes": [
+        "QUERY_RAW_FILAMENT_WIDTH"
+      ],
+      "id": "Klipper.QUERY_RAW_FILAMENT_WIDTH[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#query_raw_filament_width"
+    }
+  ],
+  "RESET_FILAMENT_WIDTH_SENSOR": [
+    {
+      "brief": "Clear all sensor readings. Helpful after filament change. Resets flow rate to 100%.",
+      "codes": [
+        "RESET_FILAMENT_WIDTH_SENSOR"
+      ],
+      "id": "Klipper.RESET_FILAMENT_WIDTH_SENSOR[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[hall_filament_width_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#reset_filament_width_sensor"
+    }
+  ],
+  "RESET_SMART_EFFECTOR": [
+    {
+      "brief": "Resets Smart Effector sensitivity to its factory settings. Requires control_pin to be provided in the config section.",
+      "codes": [
+        "RESET_SMART_EFFECTOR"
+      ],
+      "id": "Klipper.RESET_SMART_EFFECTOR[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[smart_effector]",
+      "url": "https://www.klipper3d.org/G-Codes.html#reset_smart_effector"
+    }
+  ],
+  "RESTART": [
+    {
+      "brief": "This will cause the host software to reload its config and perform an internal reset. This command will not clear error state from the micro-controller (see FIRMWARE_RESTART) nor will it load new software (see the FAQ).",
+      "codes": [
+        "RESTART"
+      ],
+      "id": "Klipper.RESTART[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode]",
+      "url": "https://www.klipper3d.org/G-Codes.html#restart"
+    }
+  ],
+  "RESTORE_DUAL_CARRIAGE_STATE": [
+    {
+      "brief": "Restore the previously saved states of all dual and their primary carriages. This command restores the modes of the carriages and moves them to their previously saved positions, unless \"MOVE=0\" is specified. If positions are being restored and \"MOVE_SPEED\" is specified, then the carriages will move with at most the provided speed (in mm/s); otherwise the homing speeds of the corresponding carriages will be used as a reference. Note that the carriages restore their positions only over their own axes, which may be necessary to correctly restore COPY and MIRROR mode of the dual carriage. In addition, this command updates the Klipper toolhead position for each axis that has some dual carriages: it is set to match the actual position of the activated primary carriage of an axis or, if an axis does not have a saved primary carriage, to the axis position when SAVE_DUAL_CARRIAGE_STATE command was called.",
+      "codes": [
+        "RESTORE_DUAL_CARRIAGE_STATE"
+      ],
+      "id": "Klipper.RESTORE_DUAL_CARRIAGE_STATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=<state_name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE=[0|1]",
+          "optional": true,
+          "tag": "MOVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE_SPEED=<speed>]]",
+          "optional": true,
+          "tag": "MOVE_SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[dual_carriage]",
+      "url": "https://www.klipper3d.org/G-Codes.html#restore_dual_carriage_state"
+    }
+  ],
+  "RESTORE_GCODE_STATE": [
+    {
+      "brief": "Restore a state previously saved via SAVE_GCODE_STATE. If \"MOVE=1\" is specified then a toolhead move will be issued to move back to the previous XYZ position. If \"MOVE_SPEED\" is specified then the toolhead move will be performed with the given speed (in mm/s); otherwise the toolhead move will use the restored g-code speed.",
+      "codes": [
+        "RESTORE_GCODE_STATE"
+      ],
+      "id": "Klipper.RESTORE_GCODE_STATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=<state_name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE=1",
+          "optional": true,
+          "tag": "MOVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE_SPEED=<speed>]]",
+          "optional": true,
+          "tag": "MOVE_SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#restore_gcode_state"
+    }
+  ],
+  "RESUME": [
+    {
+      "brief": "Resumes the print from a pause, first restoring the previously captured position. The VELOCITY parameter determines the speed at which the tool should return to the original captured position.",
+      "codes": [
+        "RESUME"
+      ],
+      "id": "Klipper.RESUME[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[VELOCITY=<value>]",
+          "optional": true,
+          "tag": "VELOCITY",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pause_resume]",
+      "url": "https://www.klipper3d.org/G-Codes.html#resume"
+    }
+  ],
+  "SAVE_CONFIG": [
+    {
+      "brief": "This command will overwrite the main printer config file and restart the host software. This command is used in conjunction with other calibration commands to store the results of calibration tests.",
+      "codes": [
+        "SAVE_CONFIG"
+      ],
+      "id": "Klipper.SAVE_CONFIG[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[configfile]",
+      "url": "https://www.klipper3d.org/G-Codes.html#save_config"
+    }
+  ],
+  "SAVE_DUAL_CARRIAGE_STATE": [
+    {
+      "brief": "Save the current positions of the dual carriages and their modes. Saving and restoring DUAL_CARRIAGE state can be useful in scripts and macros, as well as in homing routine overrides. If NAME is provided it allows one to name the saved state to the given string. If NAME is not provided it defaults to \"default\".",
+      "codes": [
+        "SAVE_DUAL_CARRIAGE_STATE"
+      ],
+      "id": "Klipper.SAVE_DUAL_CARRIAGE_STATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=<state_name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[dual_carriage]",
+      "url": "https://www.klipper3d.org/G-Codes.html#save_dual_carriage_state"
+    }
+  ],
+  "SAVE_GCODE_STATE": [
+    {
+      "brief": "Save the current g-code coordinate parsing state. Saving and restoring the g-code state is useful in scripts and macros. This command saves the current g-code absolute coordinate mode (G90/G91), force relative extrude mode (M83/M82), origin (G92), offset (SET_GCODE_OFFSET), speed override (M220), extruder override (M221), move speed, current XYZ position, and relative extruder \"E\" position. If NAME is provided it allows one to name the saved state to the given string. If NAME is not provided it defaults to \"default\".",
+      "codes": [
+        "SAVE_GCODE_STATE"
+      ],
+      "id": "Klipper.SAVE_GCODE_STATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[NAME=<state_name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#save_gcode_state"
+    }
+  ],
+  "SAVE_VARIABLE": [
+    {
+      "brief": "Saves the variable to disk so that it can be used across restarts. The VARIABLE must be lowercase. All stored variables are loaded into the printer.save_variables.variables dict at startup and can be used in gcode macros. The provided VALUE is parsed as a Python literal.",
+      "codes": [
+        "SAVE_VARIABLE"
+      ],
+      "id": "Klipper.SAVE_VARIABLE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "VARIABLE=<name>",
+          "optional": false,
+          "tag": "VARIABLE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VALUE=<value>",
+          "optional": false,
+          "tag": "VALUE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[save_variables]",
+      "url": "https://www.klipper3d.org/G-Codes.html#save_variable"
+    }
+  ],
+  "SCREWS_TILT_CALCULATE": [
+    {
+      "brief": "This command will invoke the bed screws adjustment tool. It will command the nozzle to different locations (as defined in the config file) probing the z height and calculate the number of knob turns to adjust the bed level. If DIRECTION is specified, the knob turns will all be in the same direction, clockwise (CW) or counterclockwise (CCW). See the PROBE command for details on the optional probe parameters. IMPORTANT: You MUST always do a G28 before using this command. If MAX_DEVIATION is specified, the command will raise a gcode error if any difference in the screw height relative to the base screw height is greater than the value provided. The optional HORIZONTAL_MOVE_Z value overrides the horizontal_move_z option specified in the config file.",
+      "codes": [
+        "SCREWS_TILT_CALCULATE"
+      ],
+      "id": "Klipper.SCREWS_TILT_CALCULATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[DIRECTION=CW|CCW]",
+          "optional": true,
+          "tag": "DIRECTION",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MAX_DEVIATION=<value>]",
+          "optional": true,
+          "tag": "MAX_DEVIATION",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[screws_tilt_adjust]",
+      "url": "https://www.klipper3d.org/G-Codes.html#screws_tilt_calculate"
+    }
+  ],
+  "SDCARD_LOOP_BEGIN": [
+    {
+      "brief": "Begin a looped section in the SD print. A count of 0 indicates that the section should be looped indefinitely.",
+      "codes": [
+        "SDCARD_LOOP_BEGIN"
+      ],
+      "id": "Klipper.SDCARD_LOOP_BEGIN[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "COUNT=<count>",
+          "optional": false,
+          "tag": "COUNT",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[sdcard_loop]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sdcard_loop_begin"
+    }
+  ],
+  "SDCARD_LOOP_DESIST": [
+    {
+      "brief": "Complete existing loops without further iterations.",
+      "codes": [
+        "SDCARD_LOOP_DESIST"
+      ],
+      "id": "Klipper.SDCARD_LOOP_DESIST[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[sdcard_loop]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sdcard_loop_desist"
+    }
+  ],
+  "SDCARD_LOOP_END": [
+    {
+      "brief": "End a looped section in the SD print.",
+      "codes": [
+        "SDCARD_LOOP_END"
+      ],
+      "id": "Klipper.SDCARD_LOOP_END[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[sdcard_loop]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sdcard_loop_end"
+    }
+  ],
+  "SDCARD_PRINT_FILE": [
+    {
+      "brief": "Load a file and start SD print.",
+      "codes": [
+        "SDCARD_PRINT_FILE"
+      ],
+      "id": "Klipper.SDCARD_PRINT_FILE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "FILENAME=<filename>",
+          "optional": false,
+          "tag": "FILENAME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[virtual_sdcard]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sdcard_print_file"
+    }
+  ],
+  "SDCARD_RESET_FILE": [
+    {
+      "brief": "Unload file and clear SD state.",
+      "codes": [
+        "SDCARD_RESET_FILE"
+      ],
+      "id": "Klipper.SDCARD_RESET_FILE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[virtual_sdcard]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sdcard_reset_file"
+    }
+  ],
+  "SET_DIGIPOT": [
+    {
+      "brief": "This command will change the current value of the digipot. This value should typically be between 0.0 and 1.0, unless a 'scale' is defined in the config. When 'scale' is defined, then this value should be between 0.0 and 'scale'.",
+      "codes": [
+        "SET_DIGIPOT"
+      ],
+      "id": "Klipper.SET_DIGIPOT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "DIGIPOT=config_name",
+          "optional": false,
+          "tag": "DIGIPOT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "WIPER=<value>",
+          "optional": false,
+          "tag": "WIPER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[mcp4018]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_digipot"
+    }
+  ],
+  "SET_DISPLAY_GROUP": [
+    {
+      "brief": "Set the active display group of an lcd display. This allows to define multiple display data groups in the config, e.g. [display_data <group> <elementname>] and switch between them using this extended gcode command. If DISPLAY is not specified it defaults to \"display\" (the primary display).",
+      "codes": [
+        "SET_DISPLAY_GROUP"
+      ],
+      "id": "Klipper.SET_DISPLAY_GROUP[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[DISPLAY=<display>]",
+          "optional": true,
+          "tag": "DISPLAY",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "GROUP=<group>",
+          "optional": false,
+          "tag": "GROUP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[display]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_display_group"
+    }
+  ],
+  "SET_DUAL_CARRIAGE": [
+    {
+      "brief": "This command will change the mode of the specified carriage. If no MODE is provided it defaults to PRIMARY. <carriage> must reference a defined primary or dual carriage for generic_cartesian kinematics or be 0 (for primary carriage) or 1 (for dual carriage) for all other kinematics supporting IDEX. Setting the mode to PRIMARY deactivates all other carriages on the same axis and makes the specified carriage execute subsequent G-Code movement commands as-is. Before activating COPY or MIRROR mode for a carriage, a different one must be activated as PRIMARY on the same axis. When set to either of these two modes, the carriage will track the subsequent G-Code moves and either copy relative movements (in COPY mode) or execute them in the opposite (mirror) direction (in MIRROR mode). Setting the mode to INACTIVE deactivates the carriage and makes it ignore further G-Code moves. Note that deactivating the primary carriage on the axis does not disable other carriages working in COPY or MIRROR mode, which can be used to disable printing a failed part by any of the tools and park that tool to prevent collisions with an unfinished part, see this sample configuration for macros examples.",
+      "codes": [
+        "SET_DUAL_CARRIAGE"
+      ],
+      "id": "Klipper.SET_DUAL_CARRIAGE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "CARRIAGE=<carriage>",
+          "optional": false,
+          "tag": "CARRIAGE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MODE=[PRIMARY|COPY|MIRROR|INACTIVE]]",
+          "optional": true,
+          "tag": "MODE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[dual_carriage]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_dual_carriage"
+    }
+  ],
+  "SET_EXTRUDER_ROTATION_DISTANCE": [
+    {
+      "brief": "Set a new value for the provided extruder stepper's \"rotation distance\" (as defined in an extruder or extruder_stepper config section). If the rotation distance is a negative number then the stepper motion will be inverted (relative to the stepper direction specified in the config file). Changed settings are not retained on Klipper reset. Use with caution as small changes can result in excessive pressure between extruder and hotend. Do proper calibration with filament before use. If 'DISTANCE' value is not provided then this command will return the current rotation distance.",
+      "codes": [
+        "SET_EXTRUDER_ROTATION_DISTANCE"
+      ],
+      "id": "Klipper.SET_EXTRUDER_ROTATION_DISTANCE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "EXTRUDER=<config_name>",
+          "optional": false,
+          "tag": "EXTRUDER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DISTANCE=<distance>]",
+          "optional": true,
+          "tag": "DISTANCE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[extruder]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_extruder_rotation_distance"
+    }
+  ],
+  "SET_FAN_SPEED": [
+    {
+      "brief": "This command sets the speed of a fan. \"speed\" must be between 0.0 and 1.0.",
+      "codes": [
+        "SET_FAN_SPEED"
+      ],
+      "id": "Klipper.SET_FAN_SPEED[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "FAN=config_name",
+          "optional": false,
+          "tag": "FAN",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "SPEED=<speed>",
+          "optional": false,
+          "tag": "SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[fan_generic]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_fan_speed"
+    }
+  ],
+  "SET_FILAMENT_SENSOR": [
+    {
+      "brief": "Sets the filament sensor on/off. If ENABLE is set to 0, the filament sensor will be disabled, if set to 1 it is enabled.",
+      "codes": [
+        "SET_FILAMENT_SENSOR"
+      ],
+      "id": "Klipper.SET_FILAMENT_SENSOR[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "SENSOR=<sensor_name>",
+          "optional": false,
+          "tag": "SENSOR",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "ENABLE=[0|1]",
+          "optional": false,
+          "tag": "ENABLE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[filament_switch_sensor]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_filament_sensor"
+    }
+  ],
+  "SET_GCODE_OFFSET": [
+    {
+      "brief": "Set a positional offset to apply to future G-Code commands. This is commonly used to virtually change the Z bed offset or to set nozzle XY offsets when switching extruders. For example, if \"SET_GCODE_OFFSET Z=0.2\" is sent, then future G-Code moves will have 0.2mm added to their Z height. If the X_ADJUST style parameters are used, then the adjustment will be added to any existing offset (eg, \"SET_GCODE_OFFSET Z=-0.2\" followed by \"SET_GCODE_OFFSET Z_ADJUST=0.3\" would result in a total Z offset of 0.1). If \"MOVE=1\" is specified then a toolhead move will be issued to apply the given offset (otherwise the offset will take effect on the next absolute G-Code move that specifies the given axis). If \"MOVE_SPEED\" is specified then the toolhead move will be performed with the given speed (in mm/s); otherwise the toolhead move will use the last specified G-Code speed.",
+      "codes": [
+        "SET_GCODE_OFFSET"
+      ],
+      "id": "Klipper.SET_GCODE_OFFSET[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[X=<pos>|X_ADJUST=<adjust>]",
+          "optional": true,
+          "tag": "X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[Y=<pos>|Y_ADJUST=<adjust>]",
+          "optional": true,
+          "tag": "Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[Z=<pos>|Z_ADJUST=<adjust>]",
+          "optional": true,
+          "tag": "Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE=1",
+          "optional": true,
+          "tag": "MOVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MOVE_SPEED=<speed>]]",
+          "optional": true,
+          "tag": "MOVE_SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_gcode_offset"
+    }
+  ],
+  "SET_GCODE_VARIABLE": [
+    {
+      "brief": "This command allows one to change the value of a gcode_macro variable at run-time. The provided VALUE is parsed as a Python literal.",
+      "codes": [
+        "SET_GCODE_VARIABLE"
+      ],
+      "id": "Klipper.SET_GCODE_VARIABLE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "MACRO=<macro_name>",
+          "optional": false,
+          "tag": "MACRO",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VARIABLE=<name>",
+          "optional": false,
+          "tag": "VARIABLE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VALUE=<value>",
+          "optional": false,
+          "tag": "VALUE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode_macro]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_gcode_variable"
+    }
+  ],
+  "SET_HEATER_TEMPERATURE": [
+    {
+      "brief": "Sets the target temperature for a heater. If a target temperature is not supplied, the target is 0.",
+      "codes": [
+        "SET_HEATER_TEMPERATURE"
+      ],
+      "id": "Klipper.SET_HEATER_TEMPERATURE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "HEATER=<heater_name>",
+          "optional": false,
+          "tag": "HEATER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[TARGET=<target_temperature>]",
+          "optional": true,
+          "tag": "TARGET",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[heaters]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_heater_temperature"
+    }
+  ],
+  "SET_IDLE_TIMEOUT": [
+    {
+      "brief": "Allows the user to set the idle timeout (in seconds).",
+      "codes": [
+        "SET_IDLE_TIMEOUT"
+      ],
+      "id": "Klipper.SET_IDLE_TIMEOUT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[TIMEOUT=<timeout>]",
+          "optional": true,
+          "tag": "TIMEOUT",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[idle_timeout]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_idle_timeout"
+    }
+  ],
+  "SET_INPUT_SHAPER": [
+    {
+      "brief": "Modify input shaper parameters. Note that SHAPER_TYPE parameter resets input shaper for all axes even if different shaper types have been configured in [input_shaper] section. SHAPER_TYPE cannot be used together with any of SHAPER_TYPE_X, SHAPER_TYPE_Y, and SHAPER_TYPE_Z parameters. See config reference for more details on each of these parameters.",
+      "codes": [
+        "SET_INPUT_SHAPER"
+      ],
+      "id": "Klipper.SET_INPUT_SHAPER[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[SHAPER_FREQ_X=<shaper_freq_x>]",
+          "optional": true,
+          "tag": "SHAPER_FREQ_X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_FREQ_Y=<shaper_freq_y>]",
+          "optional": true,
+          "tag": "SHAPER_FREQ_Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_FREQ_Y=<shaper_freq_z>]",
+          "optional": true,
+          "tag": "SHAPER_FREQ_Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DAMPING_RATIO_X=<damping_ratio_x>]",
+          "optional": true,
+          "tag": "DAMPING_RATIO_X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DAMPING_RATIO_Y=<damping_ratio_y>]",
+          "optional": true,
+          "tag": "DAMPING_RATIO_Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DAMPING_RATIO_Z=<damping_ratio_z>]",
+          "optional": true,
+          "tag": "DAMPING_RATIO_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_TYPE=<shaper>]",
+          "optional": true,
+          "tag": "SHAPER_TYPE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_TYPE_X=<shaper_type_x>]",
+          "optional": true,
+          "tag": "SHAPER_TYPE_X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_TYPE_Y=<shaper_type_y>]",
+          "optional": true,
+          "tag": "SHAPER_TYPE_Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SHAPER_TYPE_Z=<shaper_type_z>]",
+          "optional": true,
+          "tag": "SHAPER_TYPE_Z",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[input_shaper]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_input_shaper"
+    }
+  ],
+  "SET_KINEMATIC_POSITION": [
+    {
+      "brief": "Force the low-level kinematic code to believe the toolhead is at the given cartesian position and set/clear homed status. This is a diagnostic and debugging command; use SET_GCODE_OFFSET and/or G92 for regular axis transformations. Setting an incorrect or invalid position may lead to internal software errors.",
+      "codes": [
+        "SET_KINEMATIC_POSITION"
+      ],
+      "id": "Klipper.SET_KINEMATIC_POSITION[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[X=<value>]",
+          "optional": true,
+          "tag": "X",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[Y=<value>]",
+          "optional": true,
+          "tag": "Y",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[Z=<value>]",
+          "optional": true,
+          "tag": "Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SET_HOMED=<[X][Y][Z]>]",
+          "optional": true,
+          "tag": "SET_HOMED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CLEAR_HOMED=<[X][Y][Z]>]",
+          "optional": true,
+          "tag": "CLEAR_HOMED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[force_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_kinematic_position"
+    }
+  ],
+  "SET_LED": [
+    {
+      "brief": "This sets the LED output. Each color <value> must be between 0.0 and 1.0. The WHITE option is only valid on RGBW LEDs. If the LED supports multiple chips in a daisy-chain then one may specify INDEX to alter the color of just the given chip (1 for the first chip, 2 for the second, etc.). If INDEX is not provided then all LEDs in the daisy-chain will be set to the provided color. If TRANSMIT=0 is specified then the color change will only be made on the next SET_LED command that does not specify TRANSMIT=0; this may be useful in combination with the INDEX parameter to batch multiple updates in a daisy-chain. By default, the SET_LED command will sync it's changes with other ongoing gcode commands. This can lead to undesirable behavior if LEDs are being set while the printer is not printing as it will reset the idle timeout. If careful timing is not needed, the optional SYNC=0 parameter can be specified to apply the changes without resetting the idle timeout.",
+      "codes": [
+        "SET_LED"
+      ],
+      "id": "Klipper.SET_LED[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "LED=<config_name>",
+          "optional": false,
+          "tag": "LED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "RED=<value>",
+          "optional": false,
+          "tag": "RED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "GREEN=<value>",
+          "optional": false,
+          "tag": "GREEN",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "BLUE=<value>",
+          "optional": false,
+          "tag": "BLUE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "WHITE=<value>",
+          "optional": false,
+          "tag": "WHITE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[INDEX=<index>]",
+          "optional": true,
+          "tag": "INDEX",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[TRANSMIT=0]",
+          "optional": true,
+          "tag": "TRANSMIT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SYNC=1]",
+          "optional": true,
+          "tag": "SYNC",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[led]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_led"
+    }
+  ],
+  "SET_LED_TEMPLATE": [
+    {
+      "brief": "Assign a display_template to a given LED. For example, if one defined a [display_template my_led_template] config section then one could assign TEMPLATE=my_led_template here. The display_template should produce a comma separated string containing four floating point numbers corresponding to red, green, blue, and white color settings. The template will be continuously evaluated and the LED will be automatically set to the resulting colors. One may set display_template parameters to use during template evaluation (parameters will be parsed as Python literals). If INDEX is not specified then all chips in the LED's daisy-chain will be set to the template, otherwise only the chip with the given index will be updated. If TEMPLATE is an empty string then this command will clear any previous template assigned to the LED (one can then use SET_LED commands to manage the LED's color settings).",
+      "codes": [
+        "SET_LED_TEMPLATE"
+      ],
+      "id": "Klipper.SET_LED_TEMPLATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "LED=<led_name>",
+          "optional": false,
+          "tag": "LED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "TEMPLATE=<template_name>",
+          "optional": false,
+          "tag": "TEMPLATE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<param_x>=<literal>]",
+          "optional": true,
+          "tag": "param_x",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[INDEX=<index>]",
+          "optional": true,
+          "tag": "INDEX",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[led]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_led_template"
+    }
+  ],
+  "SET_PIN": [
+    {
+      "brief": "Set the pin to the given output VALUE. VALUE should be 0 or 1 for \"digital\" output pins. For PWM pins, set to a value between 0.0 and 1.0, or between 0.0 and scale if a scale is configured in the output_pin config section.",
+      "codes": [
+        "SET_PIN"
+      ],
+      "id": "Klipper.SET_PIN[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "PIN=config_name",
+          "optional": false,
+          "tag": "PIN",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VALUE=<value>",
+          "optional": false,
+          "tag": "VALUE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[output_pin]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_pin"
+    },
+    {
+      "brief": "This command works similarly to output_pin SET_PIN commands. The command here supports setting an explicit cycle time using the CYCLE_TIME parameter (specified in seconds). Note that the CYCLE_TIME parameter is not stored between SET_PIN commands (any SET_PIN command without an explicit CYCLE_TIME parameter will use the cycle_time specified in the pwm_cycle_time config section).",
+      "codes": [
+        "SET_PIN"
+      ],
+      "id": "Klipper.SET_PIN[1]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "PIN=config_name",
+          "optional": false,
+          "tag": "PIN",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VALUE=<value>",
+          "optional": false,
+          "tag": "VALUE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CYCLE_TIME=<cycle_time>]",
+          "optional": true,
+          "tag": "CYCLE_TIME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[pwm_cycle_time]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_pin_1"
+    }
+  ],
+  "SET_PRESSURE_ADVANCE": [
+    {
+      "brief": "Set pressure advance parameters of an extruder stepper (as defined in an extruder or extruder_stepper config section). If EXTRUDER is not specified, it defaults to the stepper defined in the active hotend.",
+      "codes": [
+        "SET_PRESSURE_ADVANCE"
+      ],
+      "id": "Klipper.SET_PRESSURE_ADVANCE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[EXTRUDER=<config_name>]",
+          "optional": true,
+          "tag": "EXTRUDER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ADVANCE=<pressure_advance>]",
+          "optional": true,
+          "tag": "ADVANCE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SMOOTH_TIME=<pressure_advance_smooth_time>]",
+          "optional": true,
+          "tag": "SMOOTH_TIME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[extruder]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_pressure_advance"
+    }
+  ],
+  "SET_PRINT_STATS_INFO": [
+    {
+      "brief": "Pass slicer info like layer act and total to Klipper. Add SET_PRINT_STATS_INFO [TOTAL_LAYER=<total_layer_count>] to your slicer start gcode section and SET_PRINT_STATS_INFO [CURRENT_LAYER= <current_layer>] at the layer change gcode section to pass layer information from your slicer to Klipper.",
+      "codes": [
+        "SET_PRINT_STATS_INFO"
+      ],
+      "id": "Klipper.SET_PRINT_STATS_INFO[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[TOTAL_LAYER=<total_layer_count>]",
+          "optional": true,
+          "tag": "TOTAL_LAYER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CURRENT_LAYER=",
+          "optional": true,
+          "tag": "CURRENT_LAYER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "<current_layer>]",
+          "optional": true,
+          "tag": "current_layer",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[print_stats]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_print_stats_info"
+    }
+  ],
+  "SET_RETRACTION": [
+    {
+      "brief": "Adjust the parameters used by firmware retraction. RETRACT_LENGTH determines the length of filament to retract and unretract. The speed of retraction is adjusted via RETRACT_SPEED, and is typically set relatively high. The speed of unretraction is adjusted via UNRETRACT_SPEED, and is not particularly critical, although often lower than RETRACT_SPEED. In some cases it is useful to add a small amount of additional length on unretraction, and this is set via UNRETRACT_EXTRA_LENGTH. SET_RETRACTION is commonly set as part of slicer per-filament configuration, as different filaments require different parameter settings.",
+      "codes": [
+        "SET_RETRACTION"
+      ],
+      "id": "Klipper.SET_RETRACTION[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[RETRACT_LENGTH=<mm>]",
+          "optional": true,
+          "tag": "RETRACT_LENGTH",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RETRACT_SPEED=<mm/s>]",
+          "optional": true,
+          "tag": "RETRACT_SPEED",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[UNRETRACT_EXTRA_LENGTH=<mm>]",
+          "optional": true,
+          "tag": "UNRETRACT_EXTRA_LENGTH",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[UNRETRACT_SPEED=<mm/s>]",
+          "optional": true,
+          "tag": "UNRETRACT_SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[firmware_retraction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_retraction"
+    }
+  ],
+  "SET_SERVO": [
+    {
+      "brief": "Set the servo position to the given angle (in degrees) or pulse width (in seconds). Use WIDTH=0 to disable the servo output.",
+      "codes": [
+        "SET_SERVO"
+      ],
+      "id": "Klipper.SET_SERVO[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "SERVO=config_name",
+          "optional": false,
+          "tag": "SERVO",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ANGLE=<degrees>",
+          "optional": true,
+          "tag": "ANGLE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "|",
+          "optional": false,
+          "tag": "|",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "WIDTH=<seconds>]",
+          "optional": true,
+          "tag": "WIDTH",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[servo]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_servo"
+    }
+  ],
+  "SET_SKEW": [
+    {
+      "brief": "Configures the [skew_correction] module with measurements (in mm) taken from a calibration print. One may enter measurements for any combination of planes, planes not entered will retain their current value. If CLEAR=1 is entered then all skew correction will be disabled.",
+      "codes": [
+        "SET_SKEW"
+      ],
+      "id": "Klipper.SET_SKEW[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[XY=<ac_length,bd_length,ad_length>]",
+          "optional": true,
+          "tag": "XY",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[XZ=<ac,bd,ad>]",
+          "optional": true,
+          "tag": "XZ",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[YZ=<ac,bd,ad>]",
+          "optional": true,
+          "tag": "YZ",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CLEAR=<0|1>]",
+          "optional": true,
+          "tag": "CLEAR",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[skew_correction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_skew"
+    }
+  ],
+  "SET_SMART_EFFECTOR": [
+    {
+      "brief": "Set the Smart Effector parameters. When SENSITIVITY is specified, the respective value is written to the SmartEffector EEPROM (requires control_pin to be provided). Acceptable <sensitivity> values are 0..255, the default is 50. Lower values require less nozzle contact force to trigger (but there is a higher risk of false triggering due to vibrations during probing), and higher values reduce false triggering (but require larger contact force to trigger). Since the sensitivity is written to EEPROM, it is preserved after the shutdown, and so it does not need to be configured on every printer startup. ACCEL and RECOVERY_TIME allow to override the corresponding parameters at run-time, see the config section of Smart Effector for more info on those parameters.",
+      "codes": [
+        "SET_SMART_EFFECTOR"
+      ],
+      "id": "Klipper.SET_SMART_EFFECTOR[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[SENSITIVITY=<sensitivity>]",
+          "optional": true,
+          "tag": "SENSITIVITY",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL=<accel>]",
+          "optional": true,
+          "tag": "ACCEL",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RECOVERY_TIME=<time>]",
+          "optional": true,
+          "tag": "RECOVERY_TIME",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[smart_effector]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_smart_effector"
+    }
+  ],
+  "SET_STEPPER_CARRIAGES": [
+    {
+      "brief": "Set or update the stepper carriages. <stepper_name> must reference an existing stepper defined in printer.cfg, and <carriages> describes the carriages the stepper moves. See Generic Cartesian Kinematics for a more detailed overview of the carriages parameter in the stepper configuration section. Note that it is only possible to change the coefficients or signs of the carriages with this command, but a user cannot add or remove the carriages that the stepper controls.",
+      "codes": [
+        "SET_STEPPER_CARRIAGES"
+      ],
+      "id": "Klipper.SET_STEPPER_CARRIAGES[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<stepper_name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "CARRIAGES=<carriages>",
+          "optional": false,
+          "tag": "CARRIAGES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DISABLE_CHECKS=[0|1]]",
+          "optional": true,
+          "tag": "DISABLE_CHECKS",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[generic_cartesian]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_stepper_carriages"
+    }
+  ],
+  "SET_STEPPER_ENABLE": [
+    {
+      "brief": "Enable or disable only the given stepper. This is a diagnostic and debugging tool and must be used with care. Disabling an axis motor does not reset the homing information. Manually moving a disabled stepper may cause the machine to operate the motor outside of safe limits. This can lead to damage to axis components, hot ends, and print surface.",
+      "codes": [
+        "SET_STEPPER_ENABLE"
+      ],
+      "id": "Klipper.SET_STEPPER_ENABLE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<config_name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "ENABLE=[0|1]",
+          "optional": false,
+          "tag": "ENABLE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[stepper_enable]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_stepper_enable"
+    }
+  ],
+  "SET_TEMPERATURE_FAN_TARGET": [
+    {
+      "brief": "Sets the target temperature for a temperature_fan. If a target is not supplied, it is set to the specified temperature in the config file. If speeds are not supplied, no change is applied.",
+      "codes": [
+        "SET_TEMPERATURE_FAN_TARGET"
+      ],
+      "id": "Klipper.SET_TEMPERATURE_FAN_TARGET[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "temperature_fan=<temperature_fan_name>",
+          "optional": false,
+          "tag": "temperature_fan",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[target=<target_temperature>]",
+          "optional": true,
+          "tag": "target",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[min_speed=<min_speed>]",
+          "optional": true,
+          "tag": "min_speed",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[max_speed=<max_speed>]",
+          "optional": true,
+          "tag": "max_speed",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[temperature_fan]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_temperature_fan_target"
+    }
+  ],
+  "SET_TMC_CURRENT": [
+    {
+      "brief": "This will adjust the run and hold currents of the TMC driver. HOLDCURRENT is not applicable to tmc2660 drivers. When used on a driver which has the globalscaler field (tmc5160 and tmc2240), if StealthChop2 is used, the stepper must be held at standstill for >130ms so that the driver executes the AT#1 calibration.",
+      "codes": [
+        "SET_TMC_CURRENT"
+      ],
+      "id": "Klipper.SET_TMC_CURRENT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "CURRENT=<amps>",
+          "optional": false,
+          "tag": "CURRENT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "HOLDCURRENT=<amps>",
+          "optional": false,
+          "tag": "HOLDCURRENT",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[tmcXXXX]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_tmc_current"
+    }
+  ],
+  "SET_TMC_FIELD": [
+    {
+      "brief": "This will alter the value of the specified register field of the TMC driver. This command is intended for low-level diagnostics and debugging only because changing the fields during run-time can lead to undesired and potentially dangerous behavior of your printer. Permanent changes should be made using the printer configuration file instead. No sanity checks are performed for the given values. A VELOCITY can also be specified instead of a VALUE. This velocity is converted to the 20bit TSTEP based value representation. Only use the VELOCITY argument for fields that represent velocities.",
+      "codes": [
+        "SET_TMC_FIELD"
+      ],
+      "id": "Klipper.SET_TMC_FIELD[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "FIELD=<field>",
+          "optional": false,
+          "tag": "FIELD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VALUE=<value>",
+          "optional": false,
+          "tag": "VALUE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "VELOCITY=<value>",
+          "optional": false,
+          "tag": "VELOCITY",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[tmcXXXX]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_tmc_field"
+    }
+  ],
+  "SET_VELOCITY_LIMIT": [
+    {
+      "brief": "This command can alter the velocity limits that were specified in the printer config file. See the printer config section for a description of each parameter.",
+      "codes": [
+        "SET_VELOCITY_LIMIT"
+      ],
+      "id": "Klipper.SET_VELOCITY_LIMIT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[VELOCITY=<value>]",
+          "optional": true,
+          "tag": "VELOCITY",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL=<value>]",
+          "optional": true,
+          "tag": "ACCEL",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MINIMUM_CRUISE_RATIO=<value>]",
+          "optional": true,
+          "tag": "MINIMUM_CRUISE_RATIO",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SQUARE_CORNER_VELOCITY=<value>]",
+          "optional": true,
+          "tag": "SQUARE_CORNER_VELOCITY",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[toolhead]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_velocity_limit"
+    }
+  ],
+  "SET_Z_THERMAL_ADJUST": [
+    {
+      "brief": "Enable or disable the Z thermal adjustment with ENABLE. Disabling does not remove any adjustment already applied, but will freeze the current adjustment value - this prevents potentially unsafe downward Z movement. Re-enabling can potentially cause upward tool movement as the adjustment is updated and applied. TEMP_COEFF allows run-time tuning of the adjustment temperature coefficient (i.e. the TEMP_COEFF config parameter). TEMP_COEFF values are not saved to the config. REF_TEMP manually overrides the reference temperature typically set during homing (for use in e.g. non-standard homing routines) - will be reset automatically upon homing.",
+      "codes": [
+        "SET_Z_THERMAL_ADJUST"
+      ],
+      "id": "Klipper.SET_Z_THERMAL_ADJUST[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[ENABLE=<0:1>]",
+          "optional": true,
+          "tag": "ENABLE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[TEMP_COEFF=<value>]",
+          "optional": true,
+          "tag": "TEMP_COEFF",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[REF_TEMP=<value>]",
+          "optional": true,
+          "tag": "REF_TEMP",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[z_thermal_adjust]",
+      "url": "https://www.klipper3d.org/G-Codes.html#set_z_thermal_adjust"
+    }
+  ],
+  "SHAPER_CALIBRATE": [
+    {
+      "brief": "Similarly to TEST_RESONANCES, runs the resonance test as configured, and tries to find the optimal parameters for the input shaper for the requested axis (or both X and Y axes if AXIS parameter is unset). If MAX_SMOOTHING is unset, its value is taken from [resonance_tester] section, with the default being unset. See the Max smoothing of the measuring resonances guide for more information on the use of this feature. The results of the tuning are printed to the console, and the frequency responses and the different input shapers values are written to a CSV file(s) /tmp/calibration_data_<axis>_<name>.csv. Unless specified, NAME defaults to the current time in \"YYYYMMDD_HHMMSS\" format. Note that the suggested input shaper parameters can be persisted in the config by issuing SAVE_CONFIG command, and if [input_shaper] was already enabled previously, these parameters take effect immediately.",
+      "codes": [
+        "SHAPER_CALIBRATE"
+      ],
+      "id": "Klipper.SHAPER_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[AXIS=<axis>]",
+          "optional": true,
+          "tag": "AXIS",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[NAME=<name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[FREQ_START=<min_freq>]",
+          "optional": true,
+          "tag": "FREQ_START",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[FREQ_END=<max_freq>]",
+          "optional": true,
+          "tag": "FREQ_END",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL_PER_HZ=<accel_per_hz>][HZ_PER_SEC=<hz_per_sec>]",
+          "optional": true,
+          "tag": "ACCEL_PER_HZ",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CHIPS=<chip_name>]",
+          "optional": true,
+          "tag": "CHIPS",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MAX_SMOOTHING=<max_smoothing>]",
+          "optional": true,
+          "tag": "MAX_SMOOTHING",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[INPUT_SHAPING=<0:1>]",
+          "optional": true,
+          "tag": "INPUT_SHAPING",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[resonance_tester]",
+      "url": "https://www.klipper3d.org/G-Codes.html#shaper_calibrate"
+    }
+  ],
+  "SKEW_PROFILE": [
+    {
+      "brief": "Profile management for skew_correction. LOAD will restore skew state from the profile matching the supplied name. SAVE will save the current skew state to a profile matching the supplied name. Remove will delete the profile matching the supplied name from persistent memory. Note that after SAVE or REMOVE operations have been run the SAVE_CONFIG gcode must be run to make the changes to persistent memory permanent.",
+      "codes": [
+        "SKEW_PROFILE"
+      ],
+      "id": "Klipper.SKEW_PROFILE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[LOAD=<name>]",
+          "optional": true,
+          "tag": "LOAD",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SAVE=<name>]",
+          "optional": true,
+          "tag": "SAVE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[REMOVE=<name>]",
+          "optional": true,
+          "tag": "REMOVE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[skew_correction]",
+      "url": "https://www.klipper3d.org/G-Codes.html#skew_profile"
+    }
+  ],
+  "STATUS": [
+    {
+      "brief": "Report the Klipper host software status.",
+      "codes": [
+        "STATUS"
+      ],
+      "id": "Klipper.STATUS[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[gcode]",
+      "url": "https://www.klipper3d.org/G-Codes.html#status"
+    }
+  ],
+  "STEPPER_BUZZ": [
+    {
+      "brief": "Move the given stepper forward one mm and then backward one mm, repeated 10 times. This is a diagnostic tool to help verify stepper connectivity.",
+      "codes": [
+        "STEPPER_BUZZ"
+      ],
+      "id": "Klipper.STEPPER_BUZZ[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "STEPPER=<config_name>",
+          "optional": false,
+          "tag": "STEPPER",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[force_move]",
+      "url": "https://www.klipper3d.org/G-Codes.html#stepper_buzz"
+    }
+  ],
+  "SYNC_EXTRUDER_MOTION": [
+    {
+      "brief": "This command will cause the stepper specified by EXTRUDER (as defined in an extruder or extruder_stepper config section) to become synchronized to the movement of an extruder specified by MOTION_QUEUE (as defined in an extruder config section). If MOTION_QUEUE is an empty string then the stepper will be desynchronized from all extruder movement.",
+      "codes": [
+        "SYNC_EXTRUDER_MOTION"
+      ],
+      "id": "Klipper.SYNC_EXTRUDER_MOTION[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "EXTRUDER=<name>",
+          "optional": false,
+          "tag": "EXTRUDER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "MOTION_QUEUE=<name>",
+          "optional": false,
+          "tag": "MOTION_QUEUE",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[extruder]",
+      "url": "https://www.klipper3d.org/G-Codes.html#sync_extruder_motion"
+    }
+  ],
+  "TEMPERATURE_PROBE_CALIBRATE": [
+    {
+      "brief": "Initiates probe drift calibration for eddy current based probes. The TARGET is a target temperature for the last sample. When the temperature recorded during a sample exceeds the TARGET calibration will complete. The STEP parameter sets temperature delta (in C) between samples. After a sample has been taken, this delta is used to schedule a call to TEMPERATURE_PROBE_NEXT. The default STEP is 2. The METHOD only supports tap as an option, if specified, probing will be automated.",
+      "codes": [
+        "TEMPERATURE_PROBE_CALIBRATE"
+      ],
+      "id": "Klipper.TEMPERATURE_PROBE_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[PROBE=<probe",
+          "optional": true,
+          "tag": "PROBE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "name>]",
+          "optional": true,
+          "tag": "name",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[TARGET=<value>]",
+          "optional": true,
+          "tag": "TARGET",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[STEP=<value>]",
+          "optional": true,
+          "tag": "STEP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MANUAL_METHOD=<method>]",
+          "optional": true,
+          "tag": "MANUAL_METHOD",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[temperature_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#temperature_probe_calibrate"
+    }
+  ],
+  "TEMPERATURE_PROBE_COMPLETE": [
+    {
+      "brief": "Can be used to end calibration and save the current result before the TARGET temperature is reached. This command is only available during calibration.",
+      "codes": [
+        "TEMPERATURE_PROBE_COMPLETE"
+      ],
+      "id": "Klipper.TEMPERATURE_PROBE_COMPLETE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[temperature_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#temperature_probe_complete"
+    }
+  ],
+  "TEMPERATURE_PROBE_NEXT": [
+    {
+      "brief": "After calibration has started this command is run to take the next sample. It is automatically scheduled to run when the delta specified by STEP has been reached, however its also possible to manually run this command to force a new sample. This command is only available during calibration.",
+      "codes": [
+        "TEMPERATURE_PROBE_NEXT"
+      ],
+      "id": "Klipper.TEMPERATURE_PROBE_NEXT[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[temperature_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#temperature_probe_next"
+    }
+  ],
+  "TEMPERATURE_WAIT": [
+    {
+      "brief": "Wait until the given temperature sensor is at or above the supplied MINIMUM and/or at or below the supplied MAXIMUM.",
+      "codes": [
+        "TEMPERATURE_WAIT"
+      ],
+      "id": "Klipper.TEMPERATURE_WAIT[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "SENSOR=<config_name>",
+          "optional": false,
+          "tag": "SENSOR",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MINIMUM=<target>]",
+          "optional": true,
+          "tag": "MINIMUM",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[MAXIMUM=<target>]",
+          "optional": true,
+          "tag": "MAXIMUM",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[heaters]",
+      "url": "https://www.klipper3d.org/G-Codes.html#temperature_wait"
+    }
+  ],
+  "TEST_RESONANCES": [
+    {
+      "brief": "Runs the resonance test in all configured probe points for the requested \"axis\" and measures the acceleration using the accelerometer chips configured for the respective axis. \"axis\" can either be X, Y or Z, or specify an arbitrary direction as AXIS=dx,dy[,dz], where dx, dy, dz are floating point numbers defining a direction vector (e.g. AXIS=X, AXIS=Y, or AXIS=1,-1 to define a diagonal direction in XY plane, or AXIS=0,1,1 to define a direction in YZ plane). Note that AXIS=dx,dy and AXIS=-dx,-dy is equivalent. chip_name can be one or more configured accel chips, delimited with comma, for example CHIPS=\"adxl345, adxl345 rpi\". If POINT is specified it will override the point(s) configured in [resonance_tester]. If INPUT_SHAPING=0 or not set(default), disables input shaping for the resonance testing, because it is not valid to run the resonance testing with the input shaper enabled. OUTPUT parameter is a comma-separated list of which outputs will be written. If raw_data is requested, then the raw accelerometer data is written into a file or a series of files /tmp/raw_data_<axis>_[<chip_name>_][<point>_]<name>.csv with (<point>_ part of the name generated only if more than 1 probe point is configured or POINT is specified). If resonances is specified, the frequency response is calculated (across all probe points) and written into /tmp/resonances_<axis>_<name>.csv file. If unset, OUTPUT defaults to resonances, and NAME defaults to the current time in \"YYYYMMDD_HHMMSS\" format.",
+      "codes": [
+        "TEST_RESONANCES"
+      ],
+      "id": "Klipper.TEST_RESONANCES[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "AXIS=<axis>",
+          "optional": false,
+          "tag": "AXIS",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[OUTPUT=<resonances,raw_data>]",
+          "optional": true,
+          "tag": "OUTPUT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[NAME=<name>]",
+          "optional": true,
+          "tag": "NAME",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[FREQ_START=<min_freq>]",
+          "optional": true,
+          "tag": "FREQ_START",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[FREQ_END=<max_freq>]",
+          "optional": true,
+          "tag": "FREQ_END",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[ACCEL_PER_HZ=<accel_per_hz>]",
+          "optional": true,
+          "tag": "ACCEL_PER_HZ",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HZ_PER_SEC=<hz_per_sec>]",
+          "optional": true,
+          "tag": "HZ_PER_SEC",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[CHIPS=<chip_name>]",
+          "optional": true,
+          "tag": "CHIPS",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[POINT=x,y,z]",
+          "optional": true,
+          "tag": "POINT",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[INPUT_SHAPING=<0:1>]",
+          "optional": true,
+          "tag": "INPUT_SHAPING",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[resonance_tester]",
+      "url": "https://www.klipper3d.org/G-Codes.html#test_resonances"
+    }
+  ],
+  "TUNING_TOWER": [
+    {
+      "brief": "A tool for tuning a parameter on each Z height during a print. The tool will run the given COMMAND with the given PARAMETER assigned to a value that varies with Z according to a formula. Use FACTOR if you will use a ruler or calipers to measure the Z height of the optimum value, or STEP_DELTA and STEP_HEIGHT if the tuning tower model has bands of discrete values as is common with temperature towers. If SKIP=<value> is specified, the tuning process doesn't begin until Z height <value> is reached, and below that the value will be set to START; in this case, the z_height used in the formulas below is actually max(z - skip, 0). There are three possible combinations of options:",
+      "codes": [
+        "TUNING_TOWER"
+      ],
+      "id": "Klipper.TUNING_TOWER[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "COMMAND=<command>",
+          "optional": false,
+          "tag": "COMMAND",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "PARAMETER=<name>",
+          "optional": false,
+          "tag": "PARAMETER",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "START=<value>",
+          "optional": false,
+          "tag": "START",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[SKIP=<value>]",
+          "optional": true,
+          "tag": "SKIP",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[FACTOR=<value>",
+          "optional": true,
+          "tag": "FACTOR",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[BAND=<value>]]",
+          "optional": true,
+          "tag": "BAND",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "|",
+          "optional": false,
+          "tag": "|",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[STEP_DELTA=<value>",
+          "optional": true,
+          "tag": "STEP_DELTA",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "STEP_HEIGHT=<value>]",
+          "optional": true,
+          "tag": "STEP_HEIGHT",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[tuning_tower]",
       "url": "https://www.klipper3d.org/G-Codes.html#tuning_tower_1"
     }
   ],
-  "TAPS": [
+  "TURN_OFF_HEATERS": [
     {
-      "brief": "the number of taps the tool expects",
+      "brief": "Turn off all heaters.",
       "codes": [
-        "TAPS"
+        "TURN_OFF_HEATERS"
       ],
-      "id": "Klipper.TAPS[0]",
+      "id": "Klipper.TURN_OFF_HEATERS[0]",
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "the number of taps the tool expects",
-      "url": "https://www.klipper3d.org/G-Codes.html#load_cell_test_tap"
+      "title": "[heaters]",
+      "url": "https://www.klipper3d.org/G-Codes.html#turn_off_heaters"
     }
   ],
-  "TARE": [
+  "UPDATE_DELAYED_GCODE": [
     {
-      "brief": "command",
+      "brief": "Updates the delay duration for the identified [delayed_gcode] and starts the timer for gcode execution. A value of 0 will cancel a pending delayed gcode from executing.",
       "codes": [
-        "TARE"
+        "UPDATE_DELAYED_GCODE"
       ],
-      "id": "Klipper.TARE[0]",
-      "parameters": [],
-      "related": [],
-      "source": "Klipper",
-      "title": "command",
-      "url": "https://www.klipper3d.org/G-Codes.html#load_cell_calibrate"
-    }
-  ],
-  "TESTZ": [
-    {
-      "brief": "This command moves the nozzle up or down by the  amount specified in \"value\". For example,",
-      "codes": [
-        "TESTZ"
-      ],
-      "id": "Klipper.TESTZ[0]",
+      "id": "Klipper.UPDATE_DELAYED_GCODE[0]",
       "parameters": [
         {
           "description": "",
-          "label": "Z=<value>",
-          "optional": false,
-          "tag": "Z",
+          "label": "[ID=<name>]",
+          "optional": true,
+          "tag": "ID",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[DURATION=<seconds>]",
+          "optional": true,
+          "tag": "DURATION",
           "values": []
         }
       ],
       "related": [],
       "source": "Klipper",
-      "title": "This command moves the nozzle up or down by the  amount specified in \"value\"",
-      "url": "https://www.klipper3d.org/G-Codes.html#manual_probe_1"
+      "title": "[delayed_gcode]",
+      "url": "https://www.klipper3d.org/G-Codes.html#update_delayed_gcode"
     }
   ],
-  "TIMEOOUT": [
+  "Z_ENDSTOP_CALIBRATE": [
     {
-      "brief": "the time, in seconds, that the tool waits for each tab before  aborting.",
+      "brief": "Run a helper script useful for calibrating a Z position_endstop config setting. See the MANUAL_PROBE command for details on the parameters and the additional commands available while the tool is active.",
       "codes": [
-        "TIMEOOUT"
+        "Z_ENDSTOP_CALIBRATE"
       ],
-      "id": "Klipper.TIMEOOUT[0]",
+      "id": "Klipper.Z_ENDSTOP_CALIBRATE[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[SPEED=<speed>]",
+          "optional": true,
+          "tag": "SPEED",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[manual_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#z_endstop_calibrate"
+    }
+  ],
+  "Z_OFFSET_APPLY_ENDSTOP": [
+    {
+      "brief": "Take the current Z Gcode offset (aka, babystepping), and subtract it from the stepper_z endstop_position. This acts to take a frequently used babystepping value, and \"make it permanent\". Requires a SAVE_CONFIG to take effect.",
+      "codes": [
+        "Z_OFFSET_APPLY_ENDSTOP"
+      ],
+      "id": "Klipper.Z_OFFSET_APPLY_ENDSTOP[0]",
       "parameters": [],
       "related": [],
       "source": "Klipper",
-      "title": "the time, in seconds, that the tool waits for each tab before  aborting",
-      "url": "https://www.klipper3d.org/G-Codes.html#load_cell_test_tap"
+      "title": "[manual_probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#z_offset_apply_endstop"
+    }
+  ],
+  "Z_OFFSET_APPLY_PROBE": [
+    {
+      "brief": "Take the current Z Gcode offset (aka, babystepping), and subtract if from the probe's z_offset. This acts to take a frequently used babystepping value, and \"make it permanent\". Requires a SAVE_CONFIG to take effect.",
+      "codes": [
+        "Z_OFFSET_APPLY_PROBE"
+      ],
+      "id": "Klipper.Z_OFFSET_APPLY_PROBE[0]",
+      "parameters": [],
+      "related": [],
+      "source": "Klipper",
+      "title": "[probe]",
+      "url": "https://www.klipper3d.org/G-Codes.html#z_offset_apply_probe"
+    }
+  ],
+  "Z_TILT_ADJUST": [
+    {
+      "brief": "This command will probe the points specified in the config and then make independent adjustments to each Z stepper to compensate for tilt. See the PROBE command for details on the optional probe parameters. The optional RETRIES, RETRY_TOLERANCE, and HORIZONTAL_MOVE_Z values override those options specified in the config file.",
+      "codes": [
+        "Z_TILT_ADJUST"
+      ],
+      "id": "Klipper.Z_TILT_ADJUST[0]",
+      "parameters": [
+        {
+          "description": "",
+          "label": "[RETRIES=<value>]",
+          "optional": true,
+          "tag": "RETRIES",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[RETRY_TOLERANCE=<value>]",
+          "optional": true,
+          "tag": "RETRY_TOLERANCE",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[HORIZONTAL_MOVE_Z=<value>]",
+          "optional": true,
+          "tag": "HORIZONTAL_MOVE_Z",
+          "values": []
+        },
+        {
+          "description": "",
+          "label": "[<probe_parameter>=<value>]",
+          "optional": true,
+          "tag": "probe_parameter",
+          "values": []
+        }
+      ],
+      "related": [],
+      "source": "Klipper",
+      "title": "[z_tilt]",
+      "url": "https://www.klipper3d.org/G-Codes.html#z_tilt_adjust"
     }
   ]
 }
